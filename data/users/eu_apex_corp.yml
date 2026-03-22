@@ -1,0 +1,830 @@
+# EU Subsidiary - eu.apex.corp
+# Child domain (Europe) - Engineering, Sales, Operations, Regional IT
+domain: eu.apex.corp
+netbios: EU
+dc_key: dc02
+path_base: "DC=eu,DC=apex,DC=corp"
+
+organisation_units:
+  Engineering:
+    path: "DC=eu,DC=apex,DC=corp"
+  Sales:
+    path: "DC=eu,DC=apex,DC=corp"
+  Operations:
+    path: "DC=eu,DC=apex,DC=corp"
+  RegionalIT:
+    path: "DC=eu,DC=apex,DC=corp"
+  ServiceAccounts:
+    path: "DC=eu,DC=apex,DC=corp"
+  Contractors:
+    path: "DC=eu,DC=apex,DC=corp"
+
+groups:
+  global:
+    EngineeringTeam:
+      managed_by: "stefan.bauer"
+      path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+    DevOps:
+      managed_by: "stefan.bauer"
+      path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+    QATeam:
+      managed_by: "stefan.bauer"
+      path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+    SalesTeam:
+      managed_by: "francois.dupont"
+      path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+    ChannelPartners:
+      managed_by: "francois.dupont"
+      path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+    OpsTeam:
+      managed_by: "klaus.weber"
+      path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+    EUAdmins:
+      managed_by: "pierre.martin"
+      path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+    EUContractors:
+      managed_by: "pierre.martin"
+      path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+  domainlocal:
+    APACBridge:
+      path: "CN=Users,DC=eu,DC=apex,DC=corp"
+
+users:
+  # === ENGINEERING (20) ===
+  stefan.bauer:
+    firstname: Stefan
+    surname: Bauer
+    password: "St3f@n_VPEng!"
+    city: Berlin
+    department: Engineering
+    title: VP Engineering
+    description: "VP Engineering - EU"
+    groups: ["EngineeringTeam", "Domain Admins"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  elena.rossi:
+    firstname: Elena
+    surname: Rossi
+    password: "El3n@_Lead!24"
+    city: Milan
+    department: Engineering
+    title: Lead Developer
+    description: "Lead Developer - Backend"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  jan.kowalski:
+    firstname: Jan
+    surname: Kowalski
+    password: "J@n_Dev!2024"
+    city: Warsaw
+    department: Engineering
+    title: Senior Developer
+    description: "Senior Developer - Frontend"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  marie.lefevre:
+    firstname: Marie
+    surname: Lefevre
+    password: "M@rie_Dev!24"
+    city: Paris
+    department: Engineering
+    title: Senior Developer
+    description: "Senior Developer - API"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  hans.mueller:
+    firstname: Hans
+    surname: Mueller
+    password: "Password1"
+    city: Munich
+    department: Engineering
+    title: Developer
+    description: "Developer - Microservices"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+    # VULN: Weak password
+
+  sofia.andersson:
+    firstname: Sofia
+    surname: Andersson
+    password: "S0f1a_Dev!24"
+    city: Stockholm
+    department: Engineering
+    title: Developer
+    description: "Developer - Data Pipeline"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  luca.ferrari:
+    firstname: Luca
+    surname: Ferrari
+    password: "Luc@_DevOps!24"
+    city: Milan
+    department: Engineering
+    title: DevOps Lead
+    description: "DevOps Lead"
+    groups: ["EngineeringTeam", "DevOps"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  katarina.novak:
+    firstname: Katarina
+    surname: Novak
+    password: "K@t_DevOps!24"
+    city: Prague
+    department: Engineering
+    title: DevOps Engineer
+    description: "DevOps Engineer"
+    groups: ["DevOps"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  thomas.schmidt:
+    firstname: Thomas
+    surname: Schmidt
+    password: "Th0m@s_QA!2024"
+    city: Berlin
+    department: Engineering
+    title: QA Lead
+    description: "QA Lead"
+    groups: ["EngineeringTeam", "QATeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  anna.berg:
+    firstname: Anna
+    surname: Berg
+    password: "Ann@_QA!2024"
+    city: Stockholm
+    department: Engineering
+    title: QA Engineer
+    description: "QA Engineer"
+    groups: ["QATeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  miguel.santos:
+    firstname: Miguel
+    surname: Santos
+    password: "M1guel_Dev!24"
+    city: Lisbon
+    department: Engineering
+    title: Developer
+    description: "Developer - Mobile"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  ingrid.larsson:
+    firstname: Ingrid
+    surname: Larsson
+    password: "1ngr1d_Dev!24"
+    city: Stockholm
+    department: Engineering
+    title: Developer
+    description: "Developer - Cloud Native"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  peter.hoffman:
+    firstname: Peter
+    surname: Hoffman
+    password: "P3t3r_Arch!24"
+    city: Berlin
+    department: Engineering
+    title: Solutions Architect
+    description: "Solutions Architect"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  carmen.garcia:
+    firstname: Carmen
+    surname: Garcia
+    password: "C@rmen_Dev!24"
+    city: Madrid
+    department: Engineering
+    title: Developer
+    description: "Developer - Integration"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  niklas.johansson:
+    firstname: Niklas
+    surname: Johansson
+    password: "N1kl@s_SRE!24"
+    city: Stockholm
+    department: Engineering
+    title: SRE Engineer
+    description: "Site Reliability Engineer"
+    groups: ["EngineeringTeam", "DevOps"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  isabella.conti:
+    firstname: Isabella
+    surname: Conti
+    password: "1s@bella_Dev!24"
+    city: Rome
+    department: Engineering
+    title: Developer
+    description: "Developer - Security"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  pawel.zielinski:
+    firstname: Pawel
+    surname: Zielinski
+    password: "P@w3l_DevOps!"
+    city: Warsaw
+    department: Engineering
+    title: DevOps Engineer
+    description: "DevOps Engineer"
+    groups: ["DevOps"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  eva.klein:
+    firstname: Eva
+    surname: Klein
+    password: "Ev@_QA!2024"
+    city: Vienna
+    department: Engineering
+    title: QA Engineer
+    description: "QA Automation Engineer"
+    groups: ["QATeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  marco.ricci:
+    firstname: Marco
+    surname: Ricci
+    password: "M@rco_DBA!2024"
+    city: Milan
+    department: Engineering
+    title: Database Engineer
+    description: "Database Engineer"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  freya.nielsen:
+    firstname: Freya
+    surname: Nielsen
+    password: "Fr3y@_UX!2024"
+    city: Copenhagen
+    department: Engineering
+    title: UX Designer
+    description: "UX/UI Designer"
+    groups: ["EngineeringTeam"]
+    path: "OU=Engineering,DC=eu,DC=apex,DC=corp"
+
+  # === SALES (15) ===
+  francois.dupont:
+    firstname: Francois
+    surname: Dupont
+    password: "Fr@nc_Sales!24"
+    city: Paris
+    department: Sales
+    title: Sales Director EU
+    description: "EU Sales Director"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  andreas.richter:
+    firstname: Andreas
+    surname: Richter
+    password: "Andr3@s_Ent!24"
+    city: Frankfurt
+    department: Sales
+    title: Enterprise Sales Manager
+    description: "Enterprise Sales - DACH"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  charlotte.blanc:
+    firstname: Charlotte
+    surname: Blanc
+    password: "Ch@rl_Sales!24"
+    city: Paris
+    department: Sales
+    title: Enterprise Account Exec
+    description: "Enterprise Sales - France"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  oliver.james:
+    firstname: Oliver
+    surname: James
+    password: "0l1ver_Sales!24"
+    city: London
+    department: Sales
+    title: Enterprise Account Exec
+    description: "Enterprise Sales - UK"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  julia.fernandez:
+    firstname: Julia
+    surname: Fernandez
+    password: "Jul1@_Sales!24"
+    city: Madrid
+    department: Sales
+    title: Account Manager
+    description: "Account Manager - Iberia"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  erik.lindqvist:
+    firstname: Erik
+    surname: Lindqvist
+    password: "3r1k_Sales!2024"
+    city: Stockholm
+    department: Sales
+    title: Account Manager
+    description: "Account Manager - Nordics"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  giulia.moretti:
+    firstname: Giulia
+    surname: Moretti
+    password: "G1ul1a_Chan!24"
+    city: Milan
+    department: Sales
+    title: Channel Partner Manager
+    description: "Channel Partners - Southern EU"
+    groups: ["SalesTeam", "ChannelPartners"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  marek.dvorak:
+    firstname: Marek
+    surname: Dvorak
+    password: "M@rek_Chan!24"
+    city: Prague
+    department: Sales
+    title: Channel Partner Manager
+    description: "Channel Partners - CEE"
+    groups: ["SalesTeam", "ChannelPartners"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  sophie.martin:
+    firstname: Sophie
+    surname: Martin
+    password: "S0ph1e_SE!2024"
+    city: Paris
+    department: Sales
+    title: Sales Engineer
+    description: "Pre-Sales Engineer"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  leon.huber:
+    firstname: Leon
+    surname: Huber
+    password: "L30n_SE!2024"
+    city: Zurich
+    department: Sales
+    title: Sales Engineer
+    description: "Pre-Sales Engineer"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  emma.wilson:
+    firstname: Emma
+    surname: Wilson
+    password: "3mm@_SDR!2024"
+    city: London
+    department: Sales
+    title: SDR Manager
+    description: "SDR Manager"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  tobias.kraft:
+    firstname: Tobias
+    surname: Kraft
+    password: "T0b1@s_SDR!24"
+    city: Berlin
+    department: Sales
+    title: SDR
+    description: "Sales Development Rep"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  clara.pires:
+    firstname: Clara
+    surname: Pires
+    password: "Cl@r@_SDR!2024"
+    city: Lisbon
+    department: Sales
+    title: SDR
+    description: "Sales Development Rep"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  adam.nowak:
+    firstname: Adam
+    surname: Nowak
+    password: "Ad@m_Sales!24"
+    city: Warsaw
+    department: Sales
+    title: Inside Sales
+    description: "Inside Sales Rep"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  nadia.volkov:
+    firstname: Nadia
+    surname: Volkov
+    password: "N@d1a_Sales!24"
+    city: Berlin
+    department: Sales
+    title: Sales Operations
+    description: "Sales Operations Analyst"
+    groups: ["SalesTeam"]
+    path: "OU=Sales,DC=eu,DC=apex,DC=corp"
+
+  # === OPERATIONS (12) ===
+  klaus.weber:
+    firstname: Klaus
+    surname: Weber
+    password: "Kl@us_Ops!2024"
+    city: Berlin
+    department: Operations
+    title: Operations Director
+    description: "EU Operations Director"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  helene.dubois:
+    firstname: Helene
+    surname: Dubois
+    password: "H3l3ne_Fac!24"
+    city: Paris
+    department: Operations
+    title: Facilities Manager
+    description: "Facilities Manager - EU"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  rolf.eriksson:
+    firstname: Rolf
+    surname: Eriksson
+    password: "R0lf_Log!2024"
+    city: Stockholm
+    department: Operations
+    title: Logistics Manager
+    description: "Logistics Manager"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  martina.hofer:
+    firstname: Martina
+    surname: Hofer
+    password: "M@rt_Proc!24"
+    city: Vienna
+    department: Operations
+    title: Procurement Specialist
+    description: "Procurement Specialist"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  fabio.colombo:
+    firstname: Fabio
+    surname: Colombo
+    password: "F@bio_Ship!24"
+    city: Milan
+    department: Operations
+    title: Shipping Coordinator
+    description: "Shipping Coordinator"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  anja.fischer:
+    firstname: Anja
+    surname: Fischer
+    password: "Anj@_QC!2024"
+    city: Munich
+    department: Operations
+    title: Quality Control
+    description: "Quality Control Specialist"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  simon.persson:
+    firstname: Simon
+    surname: Persson
+    password: "S1m0n_Vendor!24"
+    city: Stockholm
+    department: Operations
+    title: Vendor Manager
+    description: "Vendor Relations Manager"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  valerie.rouge:
+    firstname: Valerie
+    surname: Rouge
+    password: "V@l_Supply!24"
+    city: Lyon
+    department: Operations
+    title: Supply Chain Analyst
+    description: "Supply Chain Analyst"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  dirk.brandt:
+    firstname: Dirk
+    surname: Brandt
+    password: "D1rk_Wh!2024"
+    city: Hamburg
+    department: Operations
+    title: Warehouse Manager
+    description: "Warehouse Manager"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  lucia.santos:
+    firstname: Lucia
+    surname: Santos
+    password: "Luc1@_Cust!24"
+    city: Lisbon
+    department: Operations
+    title: Customer Support
+    description: "Customer Support Lead"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  henrik.dahl:
+    firstname: Henrik
+    surname: Dahl
+    password: "H3nr1k_Inv!24"
+    city: Oslo
+    department: Operations
+    title: Inventory Analyst
+    description: "Inventory Analyst"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  ines.costa:
+    firstname: Ines
+    surname: Costa
+    password: "1n3s_Ops!2024"
+    city: Lisbon
+    department: Operations
+    title: Operations Analyst
+    description: "Operations Analyst"
+    groups: ["OpsTeam"]
+    path: "OU=Operations,DC=eu,DC=apex,DC=corp"
+
+  # === REGIONAL IT (8) ===
+  pierre.martin:
+    firstname: Pierre
+    surname: Martin
+    password: "P13rre_EUIT!24"
+    city: Paris
+    department: RegionalIT
+    title: Regional IT Lead
+    description: "EU IT Lead"
+    groups: ["EUAdmins", "Domain Admins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+
+  greta.schneider:
+    firstname: Greta
+    surname: Schneider
+    password: "Gr3t@_Admin!24"
+    city: Berlin
+    department: RegionalIT
+    title: SysAdmin
+    description: "EU System Administrator"
+    groups: ["EUAdmins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+
+  carlos.ruiz:
+    firstname: Carlos
+    surname: Ruiz
+    password: "carlos.ruiz"
+    city: Madrid
+    department: RegionalIT
+    title: SysAdmin
+    description: "EU System Administrator"
+    groups: ["EUAdmins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+    # VULN: password = username
+
+  alex.petrov:
+    firstname: Alex
+    surname: Petrov
+    password: "Al3x_Net!2024"
+    city: Sofia
+    department: RegionalIT
+    title: Network Admin
+    description: "EU Network Administrator"
+    groups: ["EUAdmins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+
+  anna.muller:
+    firstname: Anna
+    surname: Muller
+    password: "Ann@_Help!2024"
+    city: Frankfurt
+    department: RegionalIT
+    title: Helpdesk
+    description: "EU Helpdesk"
+    groups: ["EUAdmins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+
+  ivan.horvat:
+    firstname: Ivan
+    surname: Horvat
+    password: "1v@n_Help!2024"
+    city: Zagreb
+    department: RegionalIT
+    title: Helpdesk
+    description: "EU Helpdesk"
+    groups: ["EUAdmins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+
+  lukas.braun:
+    firstname: Lukas
+    surname: Braun
+    password: "Luk@s_DB!2024"
+    city: Berlin
+    department: RegionalIT
+    title: DBA
+    description: "EU Database Administrator"
+    groups: ["EUAdmins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+
+  marta.kowalska:
+    firstname: Marta
+    surname: Kowalska
+    password: "M@rt@_Sec!2024"
+    city: Warsaw
+    department: RegionalIT
+    title: Security Analyst
+    description: "EU Security Analyst"
+    groups: ["EUAdmins"]
+    path: "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+
+  # === SERVICE ACCOUNTS (5) ===
+  svc.erp:
+    firstname: svc
+    surname: erp
+    password: "ERP_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "ERP system service"
+    groups: []
+    path: "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+
+  svc.sharepoint:
+    firstname: svc
+    surname: sharepoint
+    password: "SP_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "SharePoint service"
+    groups: []
+    path: "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+
+  sql_svc:
+    firstname: sql
+    surname: service
+    password: "YouWillNotKerboroast1ngMeeeeee"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "SQL service"
+    groups: []
+    path: "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+    spns: ["MSSQLSvc/eu-app01.eu.apex.corp:1433", "MSSQLSvc/eu-app01.eu.apex.corp"]
+
+  svc.build:
+    firstname: svc
+    surname: build
+    password: "Bu1ld_S3rv1ce!"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "CI/CD build service"
+    groups: []
+    path: "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+
+  svc.deploy:
+    firstname: svc
+    surname: deploy
+    password: "D3ploy_S3rv1ce!"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Deployment pipeline service"
+    groups: []
+    path: "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+
+  # === CONTRACTORS (10) ===
+  ext.amueller:
+    firstname: Alexander
+    surname: Mueller
+    password: "Capgemini2024!"
+    city: Munich
+    department: Contractors
+    title: Consultant
+    description: "Capgemini - SAP Migration"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.msilva:
+    firstname: Maria
+    surname: Silva
+    password: "Deloitte_EU24!"
+    city: Lisbon
+    department: Contractors
+    title: Consultant
+    description: "Deloitte - Process Optimization"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.tberg:
+    firstname: Tomas
+    surname: Berg
+    password: "Ericsson2024!"
+    city: Stockholm
+    department: Contractors
+    title: Engineer
+    description: "Ericsson - Network Infrastructure"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.jduval:
+    firstname: Jacques
+    surname: Duval
+    password: "Atos_2024!"
+    city: Paris
+    department: Contractors
+    title: Consultant
+    description: "Atos - Cloud Services"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.pkrause:
+    firstname: Petra
+    surname: Krause
+    password: "SAP_Consult24!"
+    city: Walldorf
+    department: Contractors
+    title: Consultant
+    description: "SAP - ERP Implementation"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.rsvensson:
+    firstname: Robert
+    surname: Svensson
+    password: "Volvo_IT2024!"
+    city: Gothenburg
+    department: Contractors
+    title: Engineer
+    description: "Volvo IT - Fleet Integration"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.gpapadop:
+    firstname: George
+    surname: Papadopoulos
+    password: "OTE_2024!"
+    city: Athens
+    department: Contractors
+    title: Telecom Engineer
+    description: "OTE - Telecom Integration"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.nbianchi:
+    firstname: Nicola
+    surname: Bianchi
+    password: "Reply_2024!"
+    city: Turin
+    department: Contractors
+    title: Developer
+    description: "Reply - Custom Development"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.fmolnar:
+    firstname: Ferenc
+    surname: Molnar
+    password: "EPAM_2024!"
+    city: Budapest
+    department: Contractors
+    title: Developer
+    description: "EPAM - Software Development"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"
+
+  ext.okaplan:
+    firstname: Ozlem
+    surname: Kaplan
+    password: "Turkcell2024!"
+    city: Istanbul
+    department: Contractors
+    title: Analyst
+    description: "Turkcell - Data Analysis"
+    groups: ["EUContractors"]
+    path: "OU=Contractors,DC=eu,DC=apex,DC=corp"

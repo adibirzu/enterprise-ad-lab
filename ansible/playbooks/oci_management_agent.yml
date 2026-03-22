@@ -1,0 +1,69 @@
+---
+# Install OCI Management Agent on all Windows hosts in the Apex AD Lab.
+# Mirrors the GOADv3 oci_management_agent.yml but Windows-only.
+#
+# Prerequisites (set by c29_install_mgmt_agents.sh via workspace vars):
+#   oci_mgmt_agent_install_key_value  — Management Agent install key
+#   oci_mgmt_agent_windows_zip_url    — URL of the Windows agent zip
+#
+# Run from ~/enterprise-ad-lab/ansible/ on the jumpbox:
+#   ansible-playbook -i inventory/hosts playbooks/oci_management_agent.yml \
+#     --extra-vars "@/tmp/apex_extra_vars.json"
+
+- name: Install OCI Management Agent on Apex Windows hosts
+  hosts: domain
+  gather_facts: false
+  vars_files:
+    - ../vars/oci_management_agent.defaults.yml
+  vars:
+    oci_mgmt_windows_installer_local: "../../scripts/installmanagementagent_windows.ps1"
+    oci_mgmt_windows_installer_remote: "C:\\Agents\\installmanagementagent.ps1"
+  pre_tasks:
+    - name: Load workspace overrides when present
+      ansible.builtin.include_vars:
+        file: ../workspace/oci_management_agent_vars.yml
+      failed_when: false
+
+    - name: Skip Windows agent deployment when disabled
+      ansible.builtin.meta: end_play
+      when: oci_mgmt_agent_skip_windows | bool
+
+  tasks:
+    - name: Skip non-Windows hosts
+      ansible.builtin.meta: end_host
+      when: (ansible_connection | default('')) != 'winrm'
+
+    - name: Validate required variables
+      ansible.builtin.assert:
+        that:
+          - oci_mgmt_agent_windows_zip_url | length > 0
+          - "'YOURPARFILE' not in oci_mgmt_agent_windows_zip_url"
+          - oci_mgmt_agent_install_key_value | length > 0
+        fail_msg: >-
+          oci_mgmt_agent_windows_zip_url and oci_mgmt_agent_install_key_value must
+          be set in ansible/workspace/oci_management_agent_vars.yml before running.
+
+    - name: Ensure Windows staging folder exists
+      ansible.windows.win_file:
+        path: C:\Agents
+        state: directory
+
+    - name: Copy Windows installer script
+      ansible.windows.win_copy:
+        src: "{{ oci_mgmt_windows_installer_local }}"
+        dest: "{{ oci_mgmt_windows_installer_remote }}"
+
+    - name: Install OCI Management Agent on Windows
+      ansible.windows.win_powershell:
+        script: |
+          & "{{ oci_mgmt_windows_installer_remote }}" `
+            -ManagementAgentZipUrl "{{ oci_mgmt_agent_windows_zip_url }}" `
+            -ManagementAgentInstallKey "{{ oci_mgmt_agent_install_key_value }}" `
+            -CredentialWalletPassword "{{ oci_mgmt_agent_wallet_password }}" `
+            -ResponseFileLocalPath "{{ oci_mgmt_agent_windows_rsp_local_path }}"
+      register: agent_install_result
+
+    - name: Show installer output
+      ansible.builtin.debug:
+        var: agent_install_result.output
+      when: agent_install_result.output is defined

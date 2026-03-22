@@ -1,0 +1,17 @@
+---
+# Override these values in:
+#   ansible/workspace/oci_management_agent_vars.yml
+# (written automatically by c29_install_mgmt_agents.sh)
+#
+# Example override file:
+# oci_mgmt_agent_windows_zip_url: "https://objectstorage.../oracle.mgmt_agent.<ver>.Windows-x86_64.zip"
+# oci_mgmt_agent_install_key_value: "<ManagementAgentInstallKey>"
+
+oci_mgmt_agent_windows_zip_url: ""
+oci_mgmt_agent_windows_rsp_local_path: "C:\\Agents\\agent.rsp"
+
+# Preferred: key-driven response generation (c29_install_mgmt_agents.sh sets this)
+oci_mgmt_agent_install_key_value: ""
+oci_mgmt_agent_wallet_password: ""
+
+oci_mgmt_agent_skip_windows: false

@@ -1,0 +1,52 @@
+# Secrets and credentials
+.env
+.env.*
+secrets/
+credentials/
+*.pem
+*.key
+*.wallet
+*.p12
+
+# Terraform state and local config (NEVER commit)
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+.terraform.lock.hcl
+tfplan
+*_override.tf
+*_override.tf.json
+override.tf
+override.tf.json
+
+# SSH keys
+ssh_keys/
+id_rsa*
+*.pub
+
+# Ansible
+*.retry
+ansible/workspace/
+
+# Logs
+*.log
+
+# Browser automation
+.playwright-cli/
+playwright-report/
+test-results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/

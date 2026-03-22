@@ -1,0 +1,64 @@
+{
+    "description": "Cross-project service account and user mapping for Apex Global Solutions lab",
+    "mappings": [
+        {
+            "account": "svc.crm",
+            "domain": "apex.corp",
+            "purpose": "CRM Portal service account with SPN for Kerberos auth",
+            "connected_project": "enterprise-crm-portal",
+            "spns": ["HTTP/crm.apex.corp", "HTTP/crm.apex.corp:443"],
+            "notes": "Kerberoasting target - service account with weak SPN configuration"
+        },
+        {
+            "account": "svc.sso",
+            "domain": "apex.corp",
+            "purpose": "SSO/IDCS federation service account",
+            "connected_project": "OCI-DEMO",
+            "spns": ["HTTP/adfs.apex.corp", "HTTP/adfs.apex.corp:443"],
+            "notes": "ADFS service integration with OCI Identity Domains"
+        },
+        {
+            "account": "svc.droneshop",
+            "domain": "apex.corp",
+            "purpose": "ATP database service account for Octo Drone Shop",
+            "connected_project": "octo-drone-shop",
+            "notes": "Service account used for ATP Autonomous Database connections"
+        },
+        {
+            "account": "svc.monitoring",
+            "domain": "apex.corp",
+            "purpose": "OCI Management Agent monitoring account",
+            "connected_project": "OCI-DEMO",
+            "notes": "Used by OCI Management Agent for Windows event log collection"
+        },
+        {
+            "account": "svc.apm",
+            "domain": "apexasia.com",
+            "purpose": "APM trace collection service",
+            "connected_project": "octo-drone-shop",
+            "notes": "Application Performance Monitoring data collector"
+        },
+        {
+            "account": "svc.integration",
+            "domain": "apexasia.com",
+            "purpose": "Backend API integration service",
+            "connected_project": "enterprise-crm-portal",
+            "spns": ["HTTP/api.apexasia.com", "HTTP/api.apexasia.com:443"],
+            "notes": "APAC backend API integration with CRM portal"
+        },
+        {
+            "account": "nina.patel",
+            "domain": "apex.corp",
+            "purpose": "Security Operations Lead - SOC dashboard user",
+            "connected_project": "OCI-DEMO",
+            "notes": "Primary SOC analyst identity for OCI security dashboards and Log Analytics"
+        },
+        {
+            "account": "derek.hoffman",
+            "domain": "apex.corp",
+            "purpose": "IT Director - OCI admin role",
+            "connected_project": "OCI-DEMO",
+            "notes": "Maps to OCI IAM admin group for infrastructure management"
+        }
+    ]
+}

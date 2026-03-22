@@ -1,0 +1,29 @@
+# =============================================================================
+# Enterprise AD Lab — Terraform Variables Example
+# =============================================================================
+# Copy this file to terraform.tfvars and fill in your values.
+# NEVER commit terraform.tfvars — it contains secrets.
+
+# --- OCI Authentication ---
+tenancy_ocid     = "ocid1.tenancy.oc1..your-tenancy-ocid"
+user_ocid        = "ocid1.user.oc1..your-user-ocid"
+fingerprint      = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
+private_key_path = "~/.ssh/your-oci-api-key.pem"
+
+# --- Deployment Target ---
+region              = "eu-frankfurt-1"
+compartment_ocid    = "ocid1.compartment.oc1..your-compartment-ocid"
+availability_domain = "XXXX:REGION-AD-1"
+
+# --- SSH ---
+ssh_authorized_keys = "ssh-rsa AAAAB3... your-key"
+
+# --- Windows Images (find via: oci compute image list --compartment-id <COMP> --operating-system Windows --all) ---
+windows2019_image_ocid = "ocid1.image.oc1.REGION.your-win2019-image"
+windows2016_image_ocid = "ocid1.image.oc1.REGION.your-win2016-image"
+
+# --- Ubuntu Jumpbox Image (find via: oci compute image list --compartment-id <COMP> --operating-system "Canonical Ubuntu" --all) ---
+# image_ocid = "ocid1.image.oc1.REGION.your-ubuntu-image"
+
+# --- Windows Admin Password (must meet complexity requirements) ---
+admin_password = "YourComplexPassword123!"

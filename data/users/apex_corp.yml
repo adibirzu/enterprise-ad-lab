@@ -1,0 +1,959 @@
+# Apex Global Solutions - US HQ (apex.corp)
+# Forest root domain - Executive, IT, Finance, Legal, HR, Marketing
+domain: apex.corp
+netbios: APEX
+dc_key: dc01
+path_base: "DC=apex,DC=corp"
+
+organisation_units:
+  Executive:
+    path: "DC=apex,DC=corp"
+  IT:
+    path: "DC=apex,DC=corp"
+  Finance:
+    path: "DC=apex,DC=corp"
+  Legal:
+    path: "DC=apex,DC=corp"
+  HR:
+    path: "DC=apex,DC=corp"
+  Marketing:
+    path: "DC=apex,DC=corp"
+  ServiceAccounts:
+    path: "DC=apex,DC=corp"
+  Contractors:
+    path: "DC=apex,DC=corp"
+
+groups:
+  global:
+    Executives:
+      managed_by: "marcus.reid"
+      path: "OU=Executive,DC=apex,DC=corp"
+    ITOps:
+      managed_by: "derek.hoffman"
+      path: "OU=IT,DC=apex,DC=corp"
+    SecurityOps:
+      managed_by: "nina.patel"
+      path: "OU=IT,DC=apex,DC=corp"
+    Helpdesk:
+      managed_by: "derek.hoffman"
+      path: "OU=IT,DC=apex,DC=corp"
+    FinanceTeam:
+      managed_by: "sandra.chen"
+      path: "OU=Finance,DC=apex,DC=corp"
+    LegalTeam:
+      managed_by: "howard.grant"
+      path: "OU=Legal,DC=apex,DC=corp"
+    HRTeam:
+      managed_by: "patricia.morales"
+      path: "OU=HR,DC=apex,DC=corp"
+    MarketingTeam:
+      managed_by: "diana.foster"
+      path: "OU=Marketing,DC=apex,DC=corp"
+    SvcAccounts:
+      managed_by: "derek.hoffman"
+      path: "OU=ServiceAccounts,DC=apex,DC=corp"
+    ContractorAccess:
+      managed_by: "derek.hoffman"
+      path: "OU=Contractors,DC=apex,DC=corp"
+    DroneShopAdmins:
+      path: "OU=IT,DC=apex,DC=corp"
+  domainlocal:
+    CrossDomainAccess:
+      path: "CN=Users,DC=apex,DC=corp"
+
+users:
+  # === EXECUTIVE (8) ===
+  marcus.reid:
+    firstname: Marcus
+    surname: Reid
+    password: "M@rcus#CEO2024!"
+    city: New York
+    department: Executive
+    title: Chief Executive Officer
+    description: "CEO - Apex Global Solutions"
+    groups: ["Executives", "Domain Admins"]
+    path: "OU=Executive,DC=apex,DC=corp"
+
+  victoria.langford:
+    firstname: Victoria
+    surname: Langford
+    password: "V1ct0ria$CFO!"
+    city: New York
+    department: Executive
+    title: Chief Financial Officer
+    description: "CFO - Apex Global Solutions"
+    groups: ["Executives"]
+    path: "OU=Executive,DC=apex,DC=corp"
+
+  david.nakamura:
+    firstname: David
+    surname: Nakamura
+    password: "D@vid_CTO_2024"
+    city: New York
+    department: Executive
+    title: Chief Technology Officer
+    description: "CTO - Apex Global Solutions"
+    groups: ["Executives"]
+    path: "OU=Executive,DC=apex,DC=corp"
+
+  rachel.okafor:
+    firstname: Rachel
+    surname: Okafor
+    password: "R@chel_COO!99"
+    city: New York
+    department: Executive
+    title: Chief Operating Officer
+    description: "COO - Apex Global Solutions"
+    groups: ["Executives"]
+    path: "OU=Executive,DC=apex,DC=corp"
+
+  james.whitfield:
+    firstname: James
+    surname: Whitfield
+    password: "Password1"
+    city: New York
+    department: Executive
+    title: Chief Information Security Officer
+    description: "CISO - Apex Global Solutions"
+    groups: ["Executives", "SecurityOps"]
+    path: "OU=Executive,DC=apex,DC=corp"
+    # VULN: Weak password - executive with weak creds
+
+  howard.grant:
+    firstname: Howard
+    surname: Grant
+    password: "Hw@rd_CLO!2024"
+    city: New York
+    department: Executive
+    title: Chief Legal Officer
+    description: "CLO - Apex Global Solutions"
+    groups: ["Executives", "LegalTeam"]
+    path: "OU=Executive,DC=apex,DC=corp"
+
+  diana.foster:
+    firstname: Diana
+    surname: Foster
+    password: "D1ana_CMO!2024"
+    city: New York
+    department: Executive
+    title: Chief Marketing Officer
+    description: "CMO - Apex Global Solutions"
+    groups: ["Executives", "MarketingTeam"]
+    path: "OU=Executive,DC=apex,DC=corp"
+
+  carlos.mendez:
+    firstname: Carlos
+    surname: Mendez
+    password: "C@rlos_CRO!99"
+    city: New York
+    department: Executive
+    title: Chief Revenue Officer
+    description: "CRO - Apex Global Solutions"
+    groups: ["Executives"]
+    path: "OU=Executive,DC=apex,DC=corp"
+
+  # === IT (15) ===
+  derek.hoffman:
+    firstname: Derek
+    surname: Hoffman
+    password: "D3rek_ITD!r2024"
+    city: New York
+    department: IT
+    title: IT Director
+    description: "IT Director"
+    groups: ["ITOps", "Domain Admins"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  nina.patel:
+    firstname: Nina
+    surname: Patel
+    password: "N1n@_S3cOps!24"
+    city: New York
+    department: IT
+    title: Security Operations Lead
+    description: "SecOps Lead - SOC Dashboard User"
+    groups: ["SecurityOps", "ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  brian.kowalski:
+    firstname: Brian
+    surname: Kowalski
+    password: "Br1@n_Sys@dmin"
+    city: New York
+    department: IT
+    title: Senior System Administrator
+    description: "Senior SysAdmin"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  lisa.chen:
+    firstname: Lisa
+    surname: Chen
+    password: "Welcome2024"
+    city: New York
+    department: IT
+    title: System Administrator
+    description: "SysAdmin"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+    # VULN: Weak password
+
+  omar.hassan:
+    firstname: Omar
+    surname: Hassan
+    password: "0m@r_N3tw0rk!"
+    city: New York
+    department: IT
+    title: Network Engineer
+    description: "Network Engineer"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  jennifer.wu:
+    firstname: Jennifer
+    surname: Wu
+    password: "J3nn_N3t!2024"
+    city: New York
+    department: IT
+    title: Network Engineer
+    description: "Network Engineer"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  kevin.brooks:
+    firstname: Kevin
+    surname: Brooks
+    password: "kevin.brooks"
+    city: New York
+    department: IT
+    title: Helpdesk Analyst
+    description: "Helpdesk L1"
+    groups: ["Helpdesk"]
+    path: "OU=IT,DC=apex,DC=corp"
+    # VULN: password = username
+
+  samantha.greene:
+    firstname: Samantha
+    surname: Greene
+    password: "S@m_Help!2024"
+    city: New York
+    department: IT
+    title: Helpdesk Analyst
+    description: "Helpdesk L1"
+    groups: ["Helpdesk"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  tyler.jackson:
+    firstname: Tyler
+    surname: Jackson
+    password: "Summer2024"
+    city: New York
+    department: IT
+    title: Helpdesk Manager
+    description: "Helpdesk Manager"
+    groups: ["Helpdesk", "ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+    # VULN: Weak seasonal password
+
+  angela.russo:
+    firstname: Angela
+    surname: Russo
+    password: "Ang3la_Sec!99"
+    city: New York
+    department: IT
+    title: Security Analyst
+    description: "Security Analyst"
+    groups: ["SecurityOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  marcus.taylor:
+    firstname: Marcus
+    surname: Taylor
+    password: "M@rc_Cloud!24"
+    city: New York
+    department: IT
+    title: Cloud Engineer
+    description: "Cloud Infrastructure Engineer"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  priya.sharma:
+    firstname: Priya
+    surname: Sharma
+    password: "Pr1ya_Dev0ps!"
+    city: New York
+    department: IT
+    title: DevOps Engineer
+    description: "DevOps Engineer"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  daniel.wright:
+    firstname: Daniel
+    surname: Wright
+    password: "D@n_IAM!2024"
+    city: New York
+    department: IT
+    title: Identity & Access Manager
+    description: "IAM Specialist"
+    groups: ["ITOps", "SecurityOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  tom.nguyen:
+    firstname: Tom
+    surname: Nguyen
+    password: "T0m_Backup!24"
+    city: New York
+    department: IT
+    title: Backup Administrator
+    description: "Backup & Recovery Admin"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  emily.carter:
+    firstname: Emily
+    surname: Carter
+    password: "Em1ly_DBA!2024"
+    city: New York
+    department: IT
+    title: Database Administrator
+    description: "DBA"
+    groups: ["ITOps"]
+    path: "OU=IT,DC=apex,DC=corp"
+
+  # === FINANCE (12) ===
+  sandra.chen:
+    firstname: Sandra
+    surname: Chen
+    password: "S@ndra_Ctrl!24"
+    city: New York
+    department: Finance
+    title: Controller
+    description: "Financial Controller"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  robert.mitchell:
+    firstname: Robert
+    surname: Mitchell
+    password: "R0bert_AP!2024"
+    city: New York
+    department: Finance
+    title: AP Manager
+    description: "Accounts Payable Manager"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  karen.dubois:
+    firstname: Karen
+    surname: Dubois
+    password: "K@ren_AR!2024"
+    city: New York
+    department: Finance
+    title: AR Manager
+    description: "Accounts Receivable Manager"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  michael.torres:
+    firstname: Michael
+    surname: Torres
+    password: "M1ch_Treasury!"
+    city: New York
+    department: Finance
+    title: Treasury Analyst
+    description: "Treasury Analyst"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  laura.hansen:
+    firstname: Laura
+    surname: Hansen
+    password: "Apex123"
+    city: New York
+    department: Finance
+    title: Financial Analyst
+    description: "Financial Analyst (Password: Apex123)"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+    # VULN: Password in description AND weak password
+
+  jason.park:
+    firstname: Jason
+    surname: Park
+    password: "J@son_Fin!2024"
+    city: New York
+    department: Finance
+    title: Financial Analyst
+    description: "Senior Financial Analyst"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  michelle.adams:
+    firstname: Michelle
+    surname: Adams
+    password: "M1ch_Budget!24"
+    city: New York
+    department: Finance
+    title: Budget Analyst
+    description: "Budget Analyst"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  andrew.kim:
+    firstname: Andrew
+    surname: Kim
+    password: "Andr3w_Tax!24"
+    city: New York
+    department: Finance
+    title: Tax Specialist
+    description: "Tax Specialist"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  helen.rogers:
+    firstname: Helen
+    surname: Rogers
+    password: "H3len_Payroll!"
+    city: New York
+    department: Finance
+    title: Payroll Specialist
+    description: "Payroll Specialist"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  george.martinez:
+    firstname: George
+    surname: Martinez
+    password: "G30rge_Audit!24"
+    city: New York
+    department: Finance
+    title: Internal Auditor
+    description: "Internal Auditor"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  nancy.bell:
+    firstname: Nancy
+    surname: Bell
+    password: "N@ncy_Comp!24"
+    city: New York
+    department: Finance
+    title: Compliance Analyst
+    description: "Financial Compliance"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  steven.brown:
+    firstname: Steven
+    surname: Brown
+    password: "St3v3n_Fin!24"
+    city: New York
+    department: Finance
+    title: Revenue Analyst
+    description: "Revenue Analyst"
+    groups: ["FinanceTeam"]
+    path: "OU=Finance,DC=apex,DC=corp"
+
+  # === LEGAL (8) ===
+  catherine.wells:
+    firstname: Catherine
+    surname: Wells
+    password: "C@th_GC!2024"
+    city: New York
+    department: Legal
+    title: General Counsel
+    description: "General Counsel"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  richard.oconnor:
+    firstname: Richard
+    surname: OConnor
+    password: "R1ch_IP!2024"
+    city: New York
+    department: Legal
+    title: IP Attorney
+    description: "Intellectual Property Attorney"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  margaret.zhao:
+    firstname: Margaret
+    surname: Zhao
+    password: "M@rg_IP!2024"
+    city: New York
+    department: Legal
+    title: IP Attorney
+    description: "Intellectual Property Attorney"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  william.clarke:
+    firstname: William
+    surname: Clarke
+    password: "W1ll_Comp!2024"
+    city: New York
+    department: Legal
+    title: Compliance Officer
+    description: "Compliance Officer"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  susan.baptiste:
+    firstname: Susan
+    surname: Baptiste
+    password: "Sus@n_Corp!24"
+    city: New York
+    department: Legal
+    title: Corporate Attorney
+    description: "Corporate Attorney"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  paul.fitzgerald:
+    firstname: Paul
+    surname: Fitzgerald
+    password: "P@ul_Reg!2024"
+    city: New York
+    department: Legal
+    title: Regulatory Counsel
+    description: "Regulatory Counsel"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  alice.morton:
+    firstname: Alice
+    surname: Morton
+    password: "Al1ce_Para!24"
+    city: New York
+    department: Legal
+    title: Paralegal
+    description: "Senior Paralegal"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  frank.davies:
+    firstname: Frank
+    surname: Davies
+    password: "Fr@nk_Lit!2024"
+    city: New York
+    department: Legal
+    title: Litigation Specialist
+    description: "Litigation Specialist"
+    groups: ["LegalTeam"]
+    path: "OU=Legal,DC=apex,DC=corp"
+
+  # === HR (10) ===
+  patricia.morales:
+    firstname: Patricia
+    surname: Morales
+    password: "P@t_CHRO!2024"
+    city: New York
+    department: HR
+    title: Chief HR Officer
+    description: "CHRO"
+    groups: ["HRTeam", "Executives"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  donna.stewart:
+    firstname: Donna
+    surname: Stewart
+    password: "D0nna_Rec!2024"
+    city: New York
+    department: HR
+    title: Recruiting Director
+    description: "Recruiting Director"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  roger.lee:
+    firstname: Roger
+    surname: Lee
+    password: "R0ger_Ben!2024"
+    city: New York
+    department: HR
+    title: Benefits Manager
+    description: "Benefits Manager"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  christina.wolf:
+    firstname: Christina
+    surname: Wolf
+    password: "Chr1s_Pay!2024"
+    city: New York
+    department: HR
+    title: Payroll Manager
+    description: "Payroll Manager"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  matthew.dunn:
+    firstname: Matthew
+    surname: Dunn
+    password: "M@tt_Rec!2024"
+    city: New York
+    department: HR
+    title: Recruiter
+    description: "Senior Recruiter"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  rachel.kim:
+    firstname: Rachel
+    surname: Kim
+    password: "R@ch_Train!24"
+    city: New York
+    department: HR
+    title: Training Coordinator
+    description: "Learning & Development"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  bruce.campbell:
+    firstname: Bruce
+    surname: Campbell
+    password: "Bruc3_HRBP!24"
+    city: New York
+    department: HR
+    title: HR Business Partner
+    description: "HR Business Partner"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  janet.price:
+    firstname: Janet
+    surname: Price
+    password: "J@n_Comp!2024"
+    city: New York
+    department: HR
+    title: Compensation Analyst
+    description: "Compensation Analyst"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  dennis.shaw:
+    firstname: Dennis
+    surname: Shaw
+    password: "D3nn_HRIS!24"
+    city: New York
+    department: HR
+    title: HRIS Analyst
+    description: "HRIS Analyst"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  marie.gonzalez:
+    firstname: Marie
+    surname: Gonzalez
+    password: "M@rie_ER!2024"
+    city: New York
+    department: HR
+    title: Employee Relations
+    description: "Employee Relations Specialist"
+    groups: ["HRTeam"]
+    path: "OU=HR,DC=apex,DC=corp"
+
+  # === MARKETING (8) ===
+  alan.cross:
+    firstname: Alan
+    surname: Cross
+    password: "Al@n_Dig!2024"
+    city: New York
+    department: Marketing
+    title: Digital Marketing Director
+    description: "Digital Marketing Director"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  stephanie.hart:
+    firstname: Stephanie
+    surname: Hart
+    password: "St3ph_Cont!24"
+    city: New York
+    department: Marketing
+    title: Content Manager
+    description: "Content Manager"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  chris.morgan:
+    firstname: Chris
+    surname: Morgan
+    password: "Chr1s_Evt!2024"
+    city: New York
+    department: Marketing
+    title: Events Manager
+    description: "Events Manager"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  kelly.robinson:
+    firstname: Kelly
+    surname: Robinson
+    password: "K3lly_Anlyt!24"
+    city: New York
+    department: Marketing
+    title: Marketing Analytics
+    description: "Marketing Analytics Lead"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  ryan.cooper:
+    firstname: Ryan
+    surname: Cooper
+    password: "Ry@n_SEO!2024"
+    city: New York
+    department: Marketing
+    title: SEO Specialist
+    description: "SEO Specialist"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  natalie.ward:
+    firstname: Natalie
+    surname: Ward
+    password: "N@t_Brand!24"
+    city: New York
+    department: Marketing
+    title: Brand Manager
+    description: "Brand Manager"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  jesse.lewis:
+    firstname: Jesse
+    surname: Lewis
+    password: "J3sse_PR!2024"
+    city: New York
+    department: Marketing
+    title: PR Specialist
+    description: "Public Relations"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  amber.phillips:
+    firstname: Amber
+    surname: Phillips
+    password: "Amb3r_Soc!24"
+    city: New York
+    department: Marketing
+    title: Social Media Manager
+    description: "Social Media Manager"
+    groups: ["MarketingTeam"]
+    path: "OU=Marketing,DC=apex,DC=corp"
+
+  # === SERVICE ACCOUNTS (10) ===
+  svc.backup:
+    firstname: svc
+    surname: backup
+    password: "Bkup_S3rv1ce!99"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Backup service account"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+
+  svc.sql:
+    firstname: svc
+    surname: sql
+    password: "SQL_S3rv1ce!2024"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "SQL service account"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+    spns: ["MSSQLSvc/hq-dc01.apex.corp:1433", "MSSQLSvc/hq-dc01.apex.corp"]
+
+  svc.monitoring:
+    firstname: svc
+    surname: monitoring
+    password: "M0n_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "OCI Management Agent monitoring"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+
+  svc.crm:
+    firstname: svc
+    surname: crm
+    password: "CRM_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "CRM Portal service account"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+    spns: ["HTTP/crm.apex.corp", "HTTP/crm.apex.corp:443"]
+
+  svc.droneshop:
+    firstname: svc
+    surname: droneshop
+    password: "Dr0ne_S3rv1ce!"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Octo Drone Shop ATP database"
+    groups: ["SvcAccounts", "DroneShopAdmins"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+
+  svc.sso:
+    firstname: svc
+    surname: sso
+    password: "SSO_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "SSO/IDCS federation"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+    spns: ["HTTP/adfs.apex.corp", "HTTP/adfs.apex.corp:443"]
+
+  svc.adfs:
+    firstname: svc
+    surname: adfs
+    password: "ADFS_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "ADFS service account"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+
+  svc.exchange:
+    firstname: svc
+    surname: exchange
+    password: "Exch_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Exchange service account"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+
+  svc.web:
+    firstname: svc
+    surname: web
+    password: "W3b_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Web application service"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+
+  svc.scan:
+    firstname: svc
+    surname: scan
+    password: "Sc@n_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Vulnerability scanner"
+    groups: ["SvcAccounts"]
+    path: "OU=ServiceAccounts,DC=apex,DC=corp"
+
+  # === CONTRACTORS (9) ===
+  ext.jmiller:
+    firstname: John
+    surname: Miller
+    password: "Contractor1!"
+    city: New York
+    department: Contractors
+    title: Consultant
+    description: "Deloitte - ERP Consultant"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.srodriguez:
+    firstname: Sofia
+    surname: Rodriguez
+    password: "Accenture2024!"
+    city: New York
+    department: Contractors
+    title: Consultant
+    description: "Accenture - Cloud Migration"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.asingh:
+    firstname: Arun
+    surname: Singh
+    password: "Wipro2024!"
+    city: New York
+    department: Contractors
+    title: Consultant
+    description: "Wipro - Infrastructure"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.lthompson:
+    firstname: Laura
+    surname: Thompson
+    password: "KPMG_2024!"
+    city: New York
+    department: Contractors
+    title: Auditor
+    description: "KPMG - Internal Audit"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.mwilson:
+    firstname: Michael
+    surname: Wilson
+    password: "PwC_2024!"
+    city: New York
+    department: Contractors
+    title: Consultant
+    description: "PwC - Compliance Review"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.jgarcia:
+    firstname: James
+    surname: Garcia
+    password: "Cognizant24!"
+    city: New York
+    department: Contractors
+    title: Developer
+    description: "Cognizant - App Development"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.kpatel:
+    firstname: Kavita
+    surname: Patel
+    password: "Infosys2024!"
+    city: New York
+    department: Contractors
+    title: Consultant
+    description: "Infosys - Data Analytics"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.rjohnson:
+    firstname: Robert
+    surname: Johnson
+    password: "IBM_Sec2024!"
+    city: New York
+    department: Contractors
+    title: Security Consultant
+    description: "IBM - Security Assessment"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"
+
+  ext.ywang:
+    firstname: Yi
+    surname: Wang
+    password: "Oracle2024!"
+    city: New York
+    department: Contractors
+    title: DBA Consultant
+    description: "Oracle - Database Optimization"
+    groups: ["ContractorAccess"]
+    path: "OU=Contractors,DC=apex,DC=corp"

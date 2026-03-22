@@ -1,0 +1,716 @@
+# APAC Partner - apexasia.com
+# Separate forest with external trust - Management, Engineering, Sales, Ops
+domain: apexasia.com
+netbios: APAC
+dc_key: dc03
+path_base: "DC=apexasia,DC=com"
+
+organisation_units:
+  Management:
+    path: "DC=apexasia,DC=com"
+  Engineering:
+    path: "DC=apexasia,DC=com"
+  Sales:
+    path: "DC=apexasia,DC=com"
+  Operations:
+    path: "DC=apexasia,DC=com"
+  ServiceAccounts:
+    path: "DC=apexasia,DC=com"
+  Contractors:
+    path: "DC=apexasia,DC=com"
+
+groups:
+  global:
+    APACManagement:
+      managed_by: "kenji.tanaka"
+      path: "OU=Management,DC=apexasia,DC=com"
+    APACEngineering:
+      managed_by: "wei.zhang"
+      path: "OU=Engineering,DC=apexasia,DC=com"
+    APACSales:
+      managed_by: "priya.nair"
+      path: "OU=Sales,DC=apexasia,DC=com"
+    APACOps:
+      managed_by: "raj.gupta"
+      path: "OU=Operations,DC=apexasia,DC=com"
+    APACDBAs:
+      managed_by: "wei.zhang"
+      path: "OU=Engineering,DC=apexasia,DC=com"
+    APACContractors:
+      managed_by: "kenji.tanaka"
+      path: "OU=Contractors,DC=apexasia,DC=com"
+  universal: {}
+  domainlocal:
+    HQBridge:
+      path: "CN=Users,DC=apexasia,DC=com"
+
+users:
+  # === MANAGEMENT (8) ===
+  kenji.tanaka:
+    firstname: Kenji
+    surname: Tanaka
+    password: "K3nji_APAC!24"
+    city: Tokyo
+    department: Management
+    title: APAC President
+    description: "APAC President"
+    groups: ["APACManagement", "Domain Admins"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  li.wang:
+    firstname: Li
+    surname: Wang
+    password: "L1_Fin@nce!24"
+    city: Shanghai
+    department: Management
+    title: Finance Director APAC
+    description: "APAC Finance Director"
+    groups: ["APACManagement"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  sunita.rao:
+    firstname: Sunita
+    surname: Rao
+    password: "Sun1t@_HR!2024"
+    city: Mumbai
+    department: Management
+    title: HR Director APAC
+    description: "APAC HR Director"
+    groups: ["APACManagement"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  yuki.sato:
+    firstname: Yuki
+    surname: Sato
+    password: "Yuk1_Legal!24"
+    city: Tokyo
+    department: Management
+    title: Legal Counsel APAC
+    description: "APAC Legal Counsel"
+    groups: ["APACManagement"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  chen.wei:
+    firstname: Chen
+    surname: Wei
+    password: "Ch3n_Strat!24"
+    city: Beijing
+    department: Management
+    title: Strategy Director
+    description: "APAC Strategy Director"
+    groups: ["APACManagement"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  aki.yamamoto:
+    firstname: Aki
+    surname: Yamamoto
+    password: "Ak1_Mktg!2024"
+    city: Tokyo
+    department: Management
+    title: Marketing Director APAC
+    description: "APAC Marketing Director"
+    groups: ["APACManagement"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  deepak.joshi:
+    firstname: Deepak
+    surname: Joshi
+    password: "D33p@k_IT!2024"
+    city: Bangalore
+    department: Management
+    title: IT Director APAC
+    description: "APAC IT Director"
+    groups: ["APACManagement"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  hana.kim:
+    firstname: Hana
+    surname: Kim
+    password: "H@n@_Ops!2024"
+    city: Seoul
+    department: Management
+    title: Operations Director APAC
+    description: "APAC Operations Director"
+    groups: ["APACManagement"]
+    path: "OU=Management,DC=apexasia,DC=com"
+
+  # === ENGINEERING (15) ===
+  wei.zhang:
+    firstname: Wei
+    surname: Zhang
+    password: "W3i_Tech!2024"
+    city: Shanghai
+    department: Engineering
+    title: Tech Lead
+    description: "APAC Tech Lead"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  takeshi.mori:
+    firstname: Takeshi
+    surname: Mori
+    password: "T@k3_DBA!2024"
+    city: Tokyo
+    department: Engineering
+    title: Senior DBA
+    description: "Senior Database Administrator (Password: T@k3_DBA!2024)"
+    groups: ["APACEngineering", "APACDBAs"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+    # VULN: Password in description
+
+  anil.kumar:
+    firstname: Anil
+    surname: Kumar
+    password: "An1l_Dev!2024"
+    city: Hyderabad
+    department: Engineering
+    title: Senior Developer
+    description: "Senior Developer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  jun.liu:
+    firstname: Jun
+    surname: Liu
+    password: "Jun_L1u!2024"
+    city: Beijing
+    department: Engineering
+    title: Developer
+    description: "Backend Developer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  sakura.ito:
+    firstname: Sakura
+    surname: Ito
+    password: "S@kur@_Dev!24"
+    city: Tokyo
+    department: Engineering
+    title: Developer
+    description: "Frontend Developer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  ravi.patel:
+    firstname: Ravi
+    surname: Patel
+    password: "Password1"
+    city: Mumbai
+    department: Engineering
+    title: Developer
+    description: "Full Stack Developer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+    # VULN: Weak password
+
+  min.park:
+    firstname: Min
+    surname: Park
+    password: "M1n_DevOps!24"
+    city: Seoul
+    department: Engineering
+    title: DevOps Engineer
+    description: "DevOps Engineer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  xin.zhao:
+    firstname: Xin
+    surname: Zhao
+    password: "X1n_QA!2024"
+    city: Shanghai
+    department: Engineering
+    title: QA Lead
+    description: "QA Lead"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  haruto.nakamura:
+    firstname: Haruto
+    surname: Nakamura
+    password: "H@rut0_Dev!24"
+    city: Osaka
+    department: Engineering
+    title: Developer
+    description: "Mobile Developer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  meera.singh:
+    firstname: Meera
+    surname: Singh
+    password: "M33r@_Dev!2024"
+    city: Pune
+    department: Engineering
+    title: Developer
+    description: "Data Engineer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  tao.chen:
+    firstname: Tao
+    surname: Chen
+    password: "T@o_Infra!2024"
+    city: Shenzhen
+    department: Engineering
+    title: Infrastructure Engineer
+    description: "Infrastructure Engineer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  hyun.lee:
+    firstname: Hyun
+    surname: Lee
+    password: "Hyun_Sec!2024"
+    city: Seoul
+    department: Engineering
+    title: Security Engineer
+    description: "Security Engineer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  amit.sharma:
+    firstname: Amit
+    surname: Sharma
+    password: "Am1t_DBA!2024"
+    city: Bangalore
+    department: Engineering
+    title: DBA
+    description: "Database Administrator"
+    groups: ["APACEngineering", "APACDBAs"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  naoki.suzuki:
+    firstname: Naoki
+    surname: Suzuki
+    password: "N@0ki_Net!2024"
+    city: Tokyo
+    department: Engineering
+    title: Network Engineer
+    description: "Network Engineer"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  divya.menon:
+    firstname: Divya
+    surname: Menon
+    password: "D1vy@_Cloud!24"
+    city: Chennai
+    department: Engineering
+    title: Cloud Architect
+    description: "Cloud Architect"
+    groups: ["APACEngineering"]
+    path: "OU=Engineering,DC=apexasia,DC=com"
+
+  # === SALES (10) ===
+  priya.nair:
+    firstname: Priya
+    surname: Nair
+    password: "Pr1y@_Sales!24"
+    city: Mumbai
+    department: Sales
+    title: Regional Sales Director
+    description: "APAC Sales Director"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  toshi.watanabe:
+    firstname: Toshi
+    surname: Watanabe
+    password: "T0sh1_Sales!24"
+    city: Tokyo
+    department: Sales
+    title: Enterprise Sales Japan
+    description: "Enterprise Sales - Japan"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  soo.jin:
+    firstname: Soo
+    surname: Jin
+    password: "S00_Sales!2024"
+    city: Seoul
+    department: Sales
+    title: Enterprise Sales Korea
+    description: "Enterprise Sales - Korea"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  ling.wu:
+    firstname: Ling
+    surname: Wu
+    password: "L1ng_Sales!24"
+    city: Shanghai
+    department: Sales
+    title: Enterprise Sales China
+    description: "Enterprise Sales - Greater China"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  vikram.shah:
+    firstname: Vikram
+    surname: Shah
+    password: "V1kr@m_BD!2024"
+    city: Mumbai
+    department: Sales
+    title: Business Development
+    description: "Business Development - India"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  mei.chen:
+    firstname: Mei
+    surname: Chen
+    password: "M31_BD!2024"
+    city: Taipei
+    department: Sales
+    title: Business Development
+    description: "Business Development - SEA"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  hiroshi.endo:
+    firstname: Hiroshi
+    surname: Endo
+    password: "H1r0sh1_SE!24"
+    city: Tokyo
+    department: Sales
+    title: Sales Engineer
+    description: "Pre-Sales Engineer"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  anita.das:
+    firstname: Anita
+    surname: Das
+    password: "An1t@_Chan!24"
+    city: Delhi
+    department: Sales
+    title: Channel Manager
+    description: "Channel Partner Manager"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  jin.park:
+    firstname: Jin
+    surname: Park
+    password: "J1n_SDR!2024"
+    city: Seoul
+    department: Sales
+    title: SDR
+    description: "Sales Development Rep"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  rahul.verma:
+    firstname: Rahul
+    surname: Verma
+    password: "R@hul_Inside!24"
+    city: Pune
+    department: Sales
+    title: Inside Sales
+    description: "Inside Sales Rep"
+    groups: ["APACSales"]
+    path: "OU=Sales,DC=apexasia,DC=com"
+
+  # === OPERATIONS (8) ===
+  raj.gupta:
+    firstname: Raj
+    surname: Gupta
+    password: "R@j_Ops!2024"
+    city: Mumbai
+    department: Operations
+    title: Operations Manager
+    description: "APAC Operations Manager"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  yuna.choi:
+    firstname: Yuna
+    surname: Choi
+    password: "Yun@_Supply!24"
+    city: Seoul
+    department: Operations
+    title: Supply Chain Manager
+    description: "Supply Chain Manager"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  sanjay.reddy:
+    firstname: Sanjay
+    surname: Reddy
+    password: "S@nj_Log!2024"
+    city: Chennai
+    department: Operations
+    title: Logistics Coordinator
+    description: "Logistics Coordinator"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  ayumi.honda:
+    firstname: Ayumi
+    surname: Honda
+    password: "Ayum1_QC!2024"
+    city: Tokyo
+    department: Operations
+    title: Quality Manager
+    description: "Quality Manager"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  bao.tran:
+    firstname: Bao
+    surname: Tran
+    password: "B@o_Proc!2024"
+    city: Ho Chi Minh City
+    department: Operations
+    title: Procurement
+    description: "Procurement Specialist"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  kiran.desai:
+    firstname: Kiran
+    surname: Desai
+    password: "K1r@n_Fac!2024"
+    city: Hyderabad
+    department: Operations
+    title: Facilities Manager
+    description: "Facilities Manager"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  tomoko.hayashi:
+    firstname: Tomoko
+    surname: Hayashi
+    password: "T0m_Cust!2024"
+    city: Osaka
+    department: Operations
+    title: Customer Support Lead
+    description: "Customer Support Lead"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  nishant.mehta:
+    firstname: Nishant
+    surname: Mehta
+    password: "N1sh@nt_Inv!24"
+    city: Ahmedabad
+    department: Operations
+    title: Inventory Analyst
+    description: "Inventory Analyst"
+    groups: ["APACOps"]
+    path: "OU=Operations,DC=apexasia,DC=com"
+
+  # === SERVICE ACCOUNTS (5) ===
+  sql_svc:
+    firstname: sql
+    surname: service
+    password: "YouWillNotKerboroast1ngMeeeeee"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "SQL service"
+    groups: []
+    path: "OU=ServiceAccounts,DC=apexasia,DC=com"
+    spns: ["MSSQLSvc/apac-db01.apexasia.com:1433", "MSSQLSvc/apac-db01.apexasia.com"]
+
+  svc.integration:
+    firstname: svc
+    surname: integration
+    password: "1nt3g_S3rv1ce!"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Backend API integration"
+    groups: []
+    path: "OU=ServiceAccounts,DC=apexasia,DC=com"
+    spns: ["HTTP/api.apexasia.com", "HTTP/api.apexasia.com:443"]
+
+  svc.apm:
+    firstname: svc
+    surname: apm
+    password: "APM_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "APM trace collection"
+    groups: []
+    path: "OU=ServiceAccounts,DC=apexasia,DC=com"
+
+  svc.ldap:
+    firstname: svc
+    surname: ldap
+    password: "LDAP_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "LDAP query service"
+    groups: []
+    path: "OU=ServiceAccounts,DC=apexasia,DC=com"
+
+  svc.replication:
+    firstname: svc
+    surname: replication
+    password: "R3pl_S3rv1ce!24"
+    city: "-"
+    department: ServiceAccounts
+    title: Service Account
+    description: "Database replication"
+    groups: []
+    path: "OU=ServiceAccounts,DC=apexasia,DC=com"
+
+  # === CONTRACTORS (14) ===
+  ext.tsubasa:
+    firstname: Tsubasa
+    surname: Ono
+    password: "NTTData2024!"
+    city: Tokyo
+    department: Contractors
+    title: Consultant
+    description: "NTT Data - System Integration"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.arjun:
+    firstname: Arjun
+    surname: Pillai
+    password: "TCS_2024!"
+    city: Mumbai
+    department: Contractors
+    title: Developer
+    description: "TCS - Application Development"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.minji:
+    firstname: Minji
+    surname: Cho
+    password: "Samsung_SDS24!"
+    city: Seoul
+    department: Contractors
+    title: Engineer
+    description: "Samsung SDS - Cloud Platform"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.haifeng:
+    firstname: Haifeng
+    surname: Li
+    password: "Huawei_2024!"
+    city: Shenzhen
+    department: Contractors
+    title: Network Engineer
+    description: "Huawei - Network Solutions"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.neeraj:
+    firstname: Neeraj
+    surname: Bansal
+    password: "Infosys_AP24!"
+    city: Bangalore
+    department: Contractors
+    title: Consultant
+    description: "Infosys - Digital Transformation"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.yuto:
+    firstname: Yuto
+    surname: Kobayashi
+    password: "Fujitsu2024!"
+    city: Tokyo
+    department: Contractors
+    title: Consultant
+    description: "Fujitsu - Infrastructure"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.sunwoo:
+    firstname: Sunwoo
+    surname: Kang
+    password: "LGcns_2024!"
+    city: Seoul
+    department: Contractors
+    title: Developer
+    description: "LG CNS - Platform Development"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.anjali:
+    firstname: Anjali
+    surname: Kapoor
+    password: "HCL_2024!"
+    city: Noida
+    department: Contractors
+    title: QA Engineer
+    description: "HCL - Quality Assurance"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.daisuke:
+    firstname: Daisuke
+    surname: Ogawa
+    password: "Hitachi_2024!"
+    city: Tokyo
+    department: Contractors
+    title: Consultant
+    description: "Hitachi - Data Analytics"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.pooja:
+    firstname: Pooja
+    surname: Iyer
+    password: "Wipro_AP24!"
+    city: Chennai
+    department: Contractors
+    title: Developer
+    description: "Wipro - App Modernization"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.jianwei:
+    firstname: Jianwei
+    surname: Xu
+    password: "Alibaba_C24!"
+    city: Hangzhou
+    department: Contractors
+    title: Cloud Architect
+    description: "Alibaba Cloud - Migration"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.suresh:
+    firstname: Suresh
+    surname: Nambiar
+    password: "TechM_2024!"
+    city: Kochi
+    department: Contractors
+    title: Support Engineer
+    description: "Tech Mahindra - IT Support"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.miki:
+    firstname: Miki
+    surname: Tanaka
+    password: "NEC_2024!"
+    city: Tokyo
+    department: Contractors
+    title: Systems Engineer
+    description: "NEC - Systems Integration"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"
+
+  ext.bhavna:
+    firstname: Bhavna
+    surname: Agarwal
+    password: "Cognizant_AP!"
+    city: Pune
+    department: Contractors
+    title: Data Analyst
+    description: "Cognizant - Business Intelligence"
+    groups: ["APACContractors"]
+    path: "OU=Contractors,DC=apexasia,DC=com"

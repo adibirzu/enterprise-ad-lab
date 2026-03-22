@@ -1,0 +1,2993 @@
+{
+    "lab": {
+        "hosts": {
+            "dc01": {
+                "hostname": "hq-dc01",
+                "type": "dc",
+                "local_admin_password": "Hq-DC01!Apex2024",
+                "domain": "apex.corp",
+                "path": "DC=apex,DC=corp",
+                "local_groups": {
+                    "Administrators": [
+                        "APEX\\marcus.reid",
+                        "APEX\\derek.hoffman",
+                        "APEX\\DroneShopAdmins"
+                    ],
+                    "Remote Desktop Users": [
+                        "APEX\\Executives",
+                        "APEX\\ITOps"
+                    ]
+                },
+                "scripts": [
+                    "sidhistory.ps1"
+                ],
+                "vulns": [
+                    "disable_firewall"
+                ],
+                "security": [
+                    "account_is_sensitive"
+                ],
+                "security_vars": {
+                    "account_is_sensitive": {
+                        "marcus_reid": {
+                            "account": "marcus.reid"
+                        }
+                    }
+                }
+            },
+            "dc02": {
+                "hostname": "eu-dc01",
+                "type": "dc",
+                "local_admin_password": "Eu-DC01!Apex2024",
+                "domain": "eu.apex.corp",
+                "path": "DC=eu,DC=apex,DC=corp",
+                "local_groups": {
+                    "Administrators": [
+                        "EU\\stefan.bauer",
+                        "EU\\pierre.martin"
+                    ],
+                    "Remote Desktop Users": [
+                        "EU\\EUAdmins"
+                    ]
+                },
+                "scripts": [
+                    "asrep_roasting.ps1",
+                    "constrained_delegation.ps1",
+                    "ntlm_relay.ps1",
+                    "responder.ps1",
+                    "gpo_abuse.ps1",
+                    "rdp_scheduler.ps1"
+                ],
+                "vulns": [
+                    "disable_firewall",
+                    "directory",
+                    "credentials",
+                    "autologon",
+                    "files",
+                    "enable_llmnr",
+                    "enable_nbt-ns",
+                    "shares"
+                ],
+                "vulns_vars": {
+                    "directory": {
+                        "setup": "c:\\setup"
+                    },
+                    "credentials": {
+                        "TERMSRV/eu-app01": {
+                            "username": "EU\\stefan.bauer",
+                            "secret": "St3f@n_VPEng!",
+                            "runas": "EU\\stefan.bauer",
+                            "runas_password": "St3f@n_VPEng!"
+                        }
+                    },
+                    "autologon": {
+                        "stefan.bauer": {
+                            "username": "EU\\stefan.bauer",
+                            "password": "St3f@n_VPEng!"
+                        }
+                    },
+                    "files": {
+                        "rdp": {
+                            "src": "dc02/bot_rdp.ps1",
+                            "dest": "c:\\setup\\bot_rdp.ps1"
+                        },
+                        "sysvol_fake_script": {
+                            "src": "dc02/sysvol_scripts/script.ps1",
+                            "dest": "C:\\Windows\\SYSVOL\\domain\\scripts\\script.ps1"
+                        },
+                        "sysvol_secret": {
+                            "src": "dc02/sysvol_scripts/secret.ps1",
+                            "dest": "C:\\Windows\\SYSVOL\\domain\\scripts\\secret.ps1"
+                        }
+                    }
+                }
+            },
+            "srv02": {
+                "hostname": "eu-app01",
+                "type": "server",
+                "local_admin_password": "Eu-App01!Apex2024",
+                "domain": "eu.apex.corp",
+                "path": "DC=eu,DC=apex,DC=corp",
+                "use_laps": false,
+                "local_groups": {
+                    "Administrators": [
+                        "EU\\pierre.martin"
+                    ],
+                    "Remote Desktop Users": [
+                        "EU\\EngineeringTeam",
+                        "EU\\EUAdmins"
+                    ]
+                },
+                "scripts": [],
+                "vulns": [
+                    "directory",
+                    "disable_firewall",
+                    "openshares",
+                    "files",
+                    "permissions"
+                ],
+                "vulns_vars": {
+                    "directory": {
+                        "shares": "C:\\shares",
+                        "all": "C:\\shares\\all"
+                    },
+                    "files": {
+                        "website": {
+                            "src": "srv02/wwwroot",
+                            "dest": "C:\\inetpub\\"
+                        },
+                        "letter_in_shares": {
+                            "src": "srv02/all/memo.txt",
+                            "dest": "C:\\shares\\all\\memo.txt"
+                        }
+                    },
+                    "permissions": {
+                        "IIS_IUSRS_upload": {
+                            "path": "C:\\inetpub\\wwwroot\\upload",
+                            "user": "IIS_IUSRS",
+                            "rights": "FullControl"
+                        }
+                    }
+                },
+                "mssql": {
+                    "sa_password": "Sup1_sa_P@ssw0rd!",
+                    "svcaccount": "sql_svc",
+                    "sysadmins": [
+                        "EU\\stefan.bauer"
+                    ],
+                    "executeaslogin": {
+                        "EU\\elena.rossi": "sa",
+                        "EU\\marco.ricci": "EU\\stefan.bauer"
+                    },
+                    "executeasuser": {
+                        "elena_master_dbo": {
+                            "user": "EU\\elena.rossi",
+                            "db": "master",
+                            "impersonate": "dbo"
+                        },
+                        "elena_msdb_dbo": {
+                            "user": "EU\\elena.rossi",
+                            "db": "msdb",
+                            "impersonate": "dbo"
+                        }
+                    },
+                    "linked_servers": {
+                        "APACDB01": {
+                            "data_src": "apac-db01.apexasia.com",
+                            "users_mapping": [
+                                {
+                                    "local_login": "EU\\stefan.bauer",
+                                    "remote_login": "sa",
+                                    "remote_password": "sa_P@ssw0rd!APAC"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "dc03": {
+                "hostname": "apac-dc01",
+                "type": "dc",
+                "local_admin_password": "Apac-DC01!Apex24",
+                "domain": "apexasia.com",
+                "path": "DC=apexasia,DC=com",
+                "local_groups": {
+                    "Administrators": [
+                        "APAC\\kenji.tanaka"
+                    ],
+                    "Remote Desktop Users": [
+                        "APAC\\APACManagement"
+                    ]
+                },
+                "scripts": [
+                    "asrep_roasting2.ps1"
+                ],
+                "vulns": [
+                    "ntlmdowngrade",
+                    "disable_firewall"
+                ]
+            },
+            "srv03": {
+                "hostname": "apac-db01",
+                "type": "server",
+                "local_admin_password": "Apac-DB01!Apex24",
+                "domain": "apexasia.com",
+                "path": "DC=apexasia,DC=com",
+                "use_laps": true,
+                "local_groups": {
+                    "Administrators": [
+                        "APAC\\deepak.joshi"
+                    ]
+                },
+                "Remote Desktop Users": [
+                    "APAC\\APACEngineering"
+                ],
+                "scripts": [],
+                "vulns": [
+                    "openshares",
+                    "disable_firewall"
+                ],
+                "security": [
+                    "enable_run_as_ppl"
+                ],
+                "mssql": {
+                    "sa_password": "sa_P@ssw0rd!APAC",
+                    "svcaccount": "sql_svc",
+                    "sysadmins": [
+                        "APAC\\deepak.joshi"
+                    ],
+                    "executeaslogin": {
+                        "APAC\\takeshi.mori": "sa"
+                    },
+                    "executeasuser": {},
+                    "linked_servers": {
+                        "EUAPP01": {
+                            "data_src": "eu-app01.eu.apex.corp",
+                            "users_mapping": [
+                                {
+                                    "local_login": "APAC\\deepak.joshi",
+                                    "remote_login": "sa",
+                                    "remote_password": "Sup1_sa_P@ssw0rd!"
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "domains": {
+            "apex.corp": {
+                "dc": "dc01",
+                "domain_password": "Hq-DC01!Apex2024",
+                "netbios_name": "APEX",
+                "organisation_units": {
+                    "Executive": {
+                        "path": "DC=apex,DC=corp"
+                    },
+                    "IT": {
+                        "path": "DC=apex,DC=corp"
+                    },
+                    "Finance": {
+                        "path": "DC=apex,DC=corp"
+                    },
+                    "Legal": {
+                        "path": "DC=apex,DC=corp"
+                    },
+                    "HR": {
+                        "path": "DC=apex,DC=corp"
+                    },
+                    "Marketing": {
+                        "path": "DC=apex,DC=corp"
+                    },
+                    "ServiceAccounts": {
+                        "path": "DC=apex,DC=corp"
+                    },
+                    "Contractors": {
+                        "path": "DC=apex,DC=corp"
+                    }
+                },
+                "groups": {
+                    "universal": {},
+                    "global": {
+                        "Executives": {
+                            "path": "OU=Executive,DC=apex,DC=corp",
+                            "managed_by": "marcus.reid"
+                        },
+                        "ITOps": {
+                            "path": "OU=IT,DC=apex,DC=corp",
+                            "managed_by": "derek.hoffman"
+                        },
+                        "SecurityOps": {
+                            "path": "OU=IT,DC=apex,DC=corp",
+                            "managed_by": "nina.patel"
+                        },
+                        "Helpdesk": {
+                            "path": "OU=IT,DC=apex,DC=corp",
+                            "managed_by": "derek.hoffman"
+                        },
+                        "FinanceTeam": {
+                            "path": "OU=Finance,DC=apex,DC=corp",
+                            "managed_by": "sandra.chen"
+                        },
+                        "LegalTeam": {
+                            "path": "OU=Legal,DC=apex,DC=corp",
+                            "managed_by": "howard.grant"
+                        },
+                        "HRTeam": {
+                            "path": "OU=HR,DC=apex,DC=corp",
+                            "managed_by": "patricia.morales"
+                        },
+                        "MarketingTeam": {
+                            "path": "OU=Marketing,DC=apex,DC=corp",
+                            "managed_by": "diana.foster"
+                        },
+                        "SvcAccounts": {
+                            "path": "OU=ServiceAccounts,DC=apex,DC=corp",
+                            "managed_by": "derek.hoffman"
+                        },
+                        "ContractorAccess": {
+                            "path": "OU=Contractors,DC=apex,DC=corp",
+                            "managed_by": "derek.hoffman"
+                        },
+                        "DroneShopAdmins": {
+                            "path": "OU=IT,DC=apex,DC=corp"
+                        }
+                    },
+                    "domainlocal": {
+                        "CrossDomainAccess": {
+                            "path": "CN=Users,DC=apex,DC=corp"
+                        }
+                    }
+                },
+                "users": {
+                    "marcus.reid": {
+                        "firstname": "Marcus",
+                        "surname": "Reid",
+                        "password": "M@rcus#CEO2024!",
+                        "city": "New York",
+                        "description": "CEO - Apex Global Solutions",
+                        "groups": [
+                            "Executives",
+                            "Domain Admins"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "victoria.langford": {
+                        "firstname": "Victoria",
+                        "surname": "Langford",
+                        "password": "V1ct0ria$CFO!",
+                        "city": "New York",
+                        "description": "CFO - Apex Global Solutions",
+                        "groups": [
+                            "Executives"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "david.nakamura": {
+                        "firstname": "David",
+                        "surname": "Nakamura",
+                        "password": "D@vid_CTO_2024",
+                        "city": "New York",
+                        "description": "CTO - Apex Global Solutions",
+                        "groups": [
+                            "Executives"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "rachel.okafor": {
+                        "firstname": "Rachel",
+                        "surname": "Okafor",
+                        "password": "R@chel_COO!99",
+                        "city": "New York",
+                        "description": "COO - Apex Global Solutions",
+                        "groups": [
+                            "Executives"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "james.whitfield": {
+                        "firstname": "James",
+                        "surname": "Whitfield",
+                        "password": "Password1",
+                        "city": "New York",
+                        "description": "CISO - Apex Global Solutions",
+                        "groups": [
+                            "Executives",
+                            "SecurityOps"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "howard.grant": {
+                        "firstname": "Howard",
+                        "surname": "Grant",
+                        "password": "Hw@rd_CLO!2024",
+                        "city": "New York",
+                        "description": "CLO - Apex Global Solutions",
+                        "groups": [
+                            "Executives",
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "diana.foster": {
+                        "firstname": "Diana",
+                        "surname": "Foster",
+                        "password": "D1ana_CMO!2024",
+                        "city": "New York",
+                        "description": "CMO - Apex Global Solutions",
+                        "groups": [
+                            "Executives",
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "carlos.mendez": {
+                        "firstname": "Carlos",
+                        "surname": "Mendez",
+                        "password": "C@rlos_CRO!99",
+                        "city": "New York",
+                        "description": "CRO - Apex Global Solutions",
+                        "groups": [
+                            "Executives"
+                        ],
+                        "path": "OU=Executive,DC=apex,DC=corp"
+                    },
+                    "derek.hoffman": {
+                        "firstname": "Derek",
+                        "surname": "Hoffman",
+                        "password": "D3rek_ITD!r2024",
+                        "city": "New York",
+                        "description": "IT Director",
+                        "groups": [
+                            "ITOps",
+                            "Domain Admins"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "nina.patel": {
+                        "firstname": "Nina",
+                        "surname": "Patel",
+                        "password": "N1n@_S3cOps!24",
+                        "city": "New York",
+                        "description": "SecOps Lead - SOC Dashboard User",
+                        "groups": [
+                            "SecurityOps",
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "brian.kowalski": {
+                        "firstname": "Brian",
+                        "surname": "Kowalski",
+                        "password": "Br1@n_Sys@dmin",
+                        "city": "New York",
+                        "description": "Senior SysAdmin",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "lisa.chen": {
+                        "firstname": "Lisa",
+                        "surname": "Chen",
+                        "password": "Welcome2024",
+                        "city": "New York",
+                        "description": "SysAdmin",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "omar.hassan": {
+                        "firstname": "Omar",
+                        "surname": "Hassan",
+                        "password": "0m@r_N3tw0rk!",
+                        "city": "New York",
+                        "description": "Network Engineer",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "jennifer.wu": {
+                        "firstname": "Jennifer",
+                        "surname": "Wu",
+                        "password": "J3nn_N3t!2024",
+                        "city": "New York",
+                        "description": "Network Engineer",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "kevin.brooks": {
+                        "firstname": "Kevin",
+                        "surname": "Brooks",
+                        "password": "kevin.brooks",
+                        "city": "New York",
+                        "description": "Helpdesk L1",
+                        "groups": [
+                            "Helpdesk"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "samantha.greene": {
+                        "firstname": "Samantha",
+                        "surname": "Greene",
+                        "password": "S@m_Help!2024",
+                        "city": "New York",
+                        "description": "Helpdesk L1",
+                        "groups": [
+                            "Helpdesk"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "tyler.jackson": {
+                        "firstname": "Tyler",
+                        "surname": "Jackson",
+                        "password": "Summer2024",
+                        "city": "New York",
+                        "description": "Helpdesk Manager",
+                        "groups": [
+                            "Helpdesk",
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "angela.russo": {
+                        "firstname": "Angela",
+                        "surname": "Russo",
+                        "password": "Ang3la_Sec!99",
+                        "city": "New York",
+                        "description": "Security Analyst",
+                        "groups": [
+                            "SecurityOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "marcus.taylor": {
+                        "firstname": "Marcus",
+                        "surname": "Taylor",
+                        "password": "M@rc_Cloud!24",
+                        "city": "New York",
+                        "description": "Cloud Infrastructure Engineer",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "priya.sharma": {
+                        "firstname": "Priya",
+                        "surname": "Sharma",
+                        "password": "Pr1ya_Dev0ps!",
+                        "city": "New York",
+                        "description": "DevOps Engineer",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "daniel.wright": {
+                        "firstname": "Daniel",
+                        "surname": "Wright",
+                        "password": "D@n_IAM!2024",
+                        "city": "New York",
+                        "description": "IAM Specialist",
+                        "groups": [
+                            "ITOps",
+                            "SecurityOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "tom.nguyen": {
+                        "firstname": "Tom",
+                        "surname": "Nguyen",
+                        "password": "T0m_Backup!24",
+                        "city": "New York",
+                        "description": "Backup & Recovery Admin",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "emily.carter": {
+                        "firstname": "Emily",
+                        "surname": "Carter",
+                        "password": "Em1ly_DBA!2024",
+                        "city": "New York",
+                        "description": "DBA",
+                        "groups": [
+                            "ITOps"
+                        ],
+                        "path": "OU=IT,DC=apex,DC=corp"
+                    },
+                    "sandra.chen": {
+                        "firstname": "Sandra",
+                        "surname": "Chen",
+                        "password": "S@ndra_Ctrl!24",
+                        "city": "New York",
+                        "description": "Financial Controller",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "robert.mitchell": {
+                        "firstname": "Robert",
+                        "surname": "Mitchell",
+                        "password": "R0bert_AP!2024",
+                        "city": "New York",
+                        "description": "Accounts Payable Manager",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "karen.dubois": {
+                        "firstname": "Karen",
+                        "surname": "Dubois",
+                        "password": "K@ren_AR!2024",
+                        "city": "New York",
+                        "description": "Accounts Receivable Manager",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "michael.torres": {
+                        "firstname": "Michael",
+                        "surname": "Torres",
+                        "password": "M1ch_Treasury!",
+                        "city": "New York",
+                        "description": "Treasury Analyst",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "laura.hansen": {
+                        "firstname": "Laura",
+                        "surname": "Hansen",
+                        "password": "Apex123",
+                        "city": "New York",
+                        "description": "Financial Analyst (Password: Apex123)",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "jason.park": {
+                        "firstname": "Jason",
+                        "surname": "Park",
+                        "password": "J@son_Fin!2024",
+                        "city": "New York",
+                        "description": "Senior Financial Analyst",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "michelle.adams": {
+                        "firstname": "Michelle",
+                        "surname": "Adams",
+                        "password": "M1ch_Budget!24",
+                        "city": "New York",
+                        "description": "Budget Analyst",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "andrew.kim": {
+                        "firstname": "Andrew",
+                        "surname": "Kim",
+                        "password": "Andr3w_Tax!24",
+                        "city": "New York",
+                        "description": "Tax Specialist",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "helen.rogers": {
+                        "firstname": "Helen",
+                        "surname": "Rogers",
+                        "password": "H3len_Payroll!",
+                        "city": "New York",
+                        "description": "Payroll Specialist",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "george.martinez": {
+                        "firstname": "George",
+                        "surname": "Martinez",
+                        "password": "G30rge_Audit!24",
+                        "city": "New York",
+                        "description": "Internal Auditor",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "nancy.bell": {
+                        "firstname": "Nancy",
+                        "surname": "Bell",
+                        "password": "N@ncy_Comp!24",
+                        "city": "New York",
+                        "description": "Financial Compliance",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "steven.brown": {
+                        "firstname": "Steven",
+                        "surname": "Brown",
+                        "password": "St3v3n_Fin!24",
+                        "city": "New York",
+                        "description": "Revenue Analyst",
+                        "groups": [
+                            "FinanceTeam"
+                        ],
+                        "path": "OU=Finance,DC=apex,DC=corp"
+                    },
+                    "catherine.wells": {
+                        "firstname": "Catherine",
+                        "surname": "Wells",
+                        "password": "C@th_GC!2024",
+                        "city": "New York",
+                        "description": "General Counsel",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "richard.oconnor": {
+                        "firstname": "Richard",
+                        "surname": "OConnor",
+                        "password": "R1ch_IP!2024",
+                        "city": "New York",
+                        "description": "Intellectual Property Attorney",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "margaret.zhao": {
+                        "firstname": "Margaret",
+                        "surname": "Zhao",
+                        "password": "M@rg_IP!2024",
+                        "city": "New York",
+                        "description": "Intellectual Property Attorney",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "william.clarke": {
+                        "firstname": "William",
+                        "surname": "Clarke",
+                        "password": "W1ll_Comp!2024",
+                        "city": "New York",
+                        "description": "Compliance Officer",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "susan.baptiste": {
+                        "firstname": "Susan",
+                        "surname": "Baptiste",
+                        "password": "Sus@n_Corp!24",
+                        "city": "New York",
+                        "description": "Corporate Attorney",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "paul.fitzgerald": {
+                        "firstname": "Paul",
+                        "surname": "Fitzgerald",
+                        "password": "P@ul_Reg!2024",
+                        "city": "New York",
+                        "description": "Regulatory Counsel",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "alice.morton": {
+                        "firstname": "Alice",
+                        "surname": "Morton",
+                        "password": "Al1ce_Para!24",
+                        "city": "New York",
+                        "description": "Senior Paralegal",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "frank.davies": {
+                        "firstname": "Frank",
+                        "surname": "Davies",
+                        "password": "Fr@nk_Lit!2024",
+                        "city": "New York",
+                        "description": "Litigation Specialist",
+                        "groups": [
+                            "LegalTeam"
+                        ],
+                        "path": "OU=Legal,DC=apex,DC=corp"
+                    },
+                    "patricia.morales": {
+                        "firstname": "Patricia",
+                        "surname": "Morales",
+                        "password": "P@t_CHRO!2024",
+                        "city": "New York",
+                        "description": "CHRO",
+                        "groups": [
+                            "HRTeam",
+                            "Executives"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "donna.stewart": {
+                        "firstname": "Donna",
+                        "surname": "Stewart",
+                        "password": "D0nna_Rec!2024",
+                        "city": "New York",
+                        "description": "Recruiting Director",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "roger.lee": {
+                        "firstname": "Roger",
+                        "surname": "Lee",
+                        "password": "R0ger_Ben!2024",
+                        "city": "New York",
+                        "description": "Benefits Manager",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "christina.wolf": {
+                        "firstname": "Christina",
+                        "surname": "Wolf",
+                        "password": "Chr1s_Pay!2024",
+                        "city": "New York",
+                        "description": "Payroll Manager",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "matthew.dunn": {
+                        "firstname": "Matthew",
+                        "surname": "Dunn",
+                        "password": "M@tt_Rec!2024",
+                        "city": "New York",
+                        "description": "Senior Recruiter",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "rachel.kim": {
+                        "firstname": "Rachel",
+                        "surname": "Kim",
+                        "password": "R@ch_Train!24",
+                        "city": "New York",
+                        "description": "Learning & Development",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "bruce.campbell": {
+                        "firstname": "Bruce",
+                        "surname": "Campbell",
+                        "password": "Bruc3_HRBP!24",
+                        "city": "New York",
+                        "description": "HR Business Partner",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "janet.price": {
+                        "firstname": "Janet",
+                        "surname": "Price",
+                        "password": "J@n_Comp!2024",
+                        "city": "New York",
+                        "description": "Compensation Analyst",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "dennis.shaw": {
+                        "firstname": "Dennis",
+                        "surname": "Shaw",
+                        "password": "D3nn_HRIS!24",
+                        "city": "New York",
+                        "description": "HRIS Analyst",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "marie.gonzalez": {
+                        "firstname": "Marie",
+                        "surname": "Gonzalez",
+                        "password": "M@rie_ER!2024",
+                        "city": "New York",
+                        "description": "Employee Relations Specialist",
+                        "groups": [
+                            "HRTeam"
+                        ],
+                        "path": "OU=HR,DC=apex,DC=corp"
+                    },
+                    "alan.cross": {
+                        "firstname": "Alan",
+                        "surname": "Cross",
+                        "password": "Al@n_Dig!2024",
+                        "city": "New York",
+                        "description": "Digital Marketing Director",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "stephanie.hart": {
+                        "firstname": "Stephanie",
+                        "surname": "Hart",
+                        "password": "St3ph_Cont!24",
+                        "city": "New York",
+                        "description": "Content Manager",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "chris.morgan": {
+                        "firstname": "Chris",
+                        "surname": "Morgan",
+                        "password": "Chr1s_Evt!2024",
+                        "city": "New York",
+                        "description": "Events Manager",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "kelly.robinson": {
+                        "firstname": "Kelly",
+                        "surname": "Robinson",
+                        "password": "K3lly_Anlyt!24",
+                        "city": "New York",
+                        "description": "Marketing Analytics Lead",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "ryan.cooper": {
+                        "firstname": "Ryan",
+                        "surname": "Cooper",
+                        "password": "Ry@n_SEO!2024",
+                        "city": "New York",
+                        "description": "SEO Specialist",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "natalie.ward": {
+                        "firstname": "Natalie",
+                        "surname": "Ward",
+                        "password": "N@t_Brand!24",
+                        "city": "New York",
+                        "description": "Brand Manager",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "jesse.lewis": {
+                        "firstname": "Jesse",
+                        "surname": "Lewis",
+                        "password": "J3sse_PR!2024",
+                        "city": "New York",
+                        "description": "Public Relations",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "amber.phillips": {
+                        "firstname": "Amber",
+                        "surname": "Phillips",
+                        "password": "Amb3r_Soc!24",
+                        "city": "New York",
+                        "description": "Social Media Manager",
+                        "groups": [
+                            "MarketingTeam"
+                        ],
+                        "path": "OU=Marketing,DC=apex,DC=corp"
+                    },
+                    "svc.backup": {
+                        "firstname": "svc",
+                        "surname": "backup",
+                        "password": "Bkup_S3rv1ce!99",
+                        "city": "-",
+                        "description": "Backup service account",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp"
+                    },
+                    "svc.sql": {
+                        "firstname": "svc",
+                        "surname": "sql",
+                        "password": "SQL_S3rv1ce!2024",
+                        "city": "-",
+                        "description": "SQL service account",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp",
+                        "spns": [
+                            "MSSQLSvc/hq-dc01.apex.corp:1433",
+                            "MSSQLSvc/hq-dc01.apex.corp"
+                        ]
+                    },
+                    "svc.monitoring": {
+                        "firstname": "svc",
+                        "surname": "monitoring",
+                        "password": "M0n_S3rv1ce!24",
+                        "city": "-",
+                        "description": "OCI Management Agent monitoring",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp"
+                    },
+                    "svc.crm": {
+                        "firstname": "svc",
+                        "surname": "crm",
+                        "password": "CRM_S3rv1ce!24",
+                        "city": "-",
+                        "description": "CRM Portal service account",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp",
+                        "spns": [
+                            "HTTP/crm.apex.corp",
+                            "HTTP/crm.apex.corp:443"
+                        ]
+                    },
+                    "svc.droneshop": {
+                        "firstname": "svc",
+                        "surname": "droneshop",
+                        "password": "Dr0ne_S3rv1ce!",
+                        "city": "-",
+                        "description": "Octo Drone Shop ATP database",
+                        "groups": [
+                            "SvcAccounts",
+                            "DroneShopAdmins"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp"
+                    },
+                    "svc.sso": {
+                        "firstname": "svc",
+                        "surname": "sso",
+                        "password": "SSO_S3rv1ce!24",
+                        "city": "-",
+                        "description": "SSO/IDCS federation",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp",
+                        "spns": [
+                            "HTTP/adfs.apex.corp",
+                            "HTTP/adfs.apex.corp:443"
+                        ]
+                    },
+                    "svc.adfs": {
+                        "firstname": "svc",
+                        "surname": "adfs",
+                        "password": "ADFS_S3rv1ce!24",
+                        "city": "-",
+                        "description": "ADFS service account",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp"
+                    },
+                    "svc.exchange": {
+                        "firstname": "svc",
+                        "surname": "exchange",
+                        "password": "Exch_S3rv1ce!24",
+                        "city": "-",
+                        "description": "Exchange service account",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp"
+                    },
+                    "svc.web": {
+                        "firstname": "svc",
+                        "surname": "web",
+                        "password": "W3b_S3rv1ce!24",
+                        "city": "-",
+                        "description": "Web application service",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp"
+                    },
+                    "svc.scan": {
+                        "firstname": "svc",
+                        "surname": "scan",
+                        "password": "Sc@n_S3rv1ce!24",
+                        "city": "-",
+                        "description": "Vulnerability scanner",
+                        "groups": [
+                            "SvcAccounts"
+                        ],
+                        "path": "OU=ServiceAccounts,DC=apex,DC=corp"
+                    },
+                    "ext.jmiller": {
+                        "firstname": "John",
+                        "surname": "Miller",
+                        "password": "Contractor1!",
+                        "city": "New York",
+                        "description": "Deloitte - ERP Consultant",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.srodriguez": {
+                        "firstname": "Sofia",
+                        "surname": "Rodriguez",
+                        "password": "Accenture2024!",
+                        "city": "New York",
+                        "description": "Accenture - Cloud Migration",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.asingh": {
+                        "firstname": "Arun",
+                        "surname": "Singh",
+                        "password": "Wipro2024!",
+                        "city": "New York",
+                        "description": "Wipro - Infrastructure",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.lthompson": {
+                        "firstname": "Laura",
+                        "surname": "Thompson",
+                        "password": "KPMG_2024!",
+                        "city": "New York",
+                        "description": "KPMG - Internal Audit",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.mwilson": {
+                        "firstname": "Michael",
+                        "surname": "Wilson",
+                        "password": "PwC_2024!",
+                        "city": "New York",
+                        "description": "PwC - Compliance Review",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.jgarcia": {
+                        "firstname": "James",
+                        "surname": "Garcia",
+                        "password": "Cognizant24!",
+                        "city": "New York",
+                        "description": "Cognizant - App Development",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.kpatel": {
+                        "firstname": "Kavita",
+                        "surname": "Patel",
+                        "password": "Infosys2024!",
+                        "city": "New York",
+                        "description": "Infosys - Data Analytics",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.rjohnson": {
+                        "firstname": "Robert",
+                        "surname": "Johnson",
+                        "password": "IBM_Sec2024!",
+                        "city": "New York",
+                        "description": "IBM - Security Assessment",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    },
+                    "ext.ywang": {
+                        "firstname": "Yi",
+                        "surname": "Wang",
+                        "password": "Oracle2024!",
+                        "city": "New York",
+                        "description": "Oracle - Database Optimization",
+                        "groups": [
+                            "ContractorAccess"
+                        ],
+                        "path": "OU=Contractors,DC=apex,DC=corp"
+                    }
+                },
+                "trust": "apexasia.com",
+                "laps_path": "OU=Laps,DC=apex,DC=corp",
+                "ca_server": "hq-dc01",
+                "laps_readers": [],
+                "multi_domain_groups_member": {
+                    "CrossDomainAccess": [
+                        "apexasia.com\\kenji.tanaka"
+                    ]
+                },
+                "gmsa": {
+                    "gmsa_account": {
+                        "gMSA_Name": "gmsaApex",
+                        "gMSA_FQDN": "gmsaApex.apex.corp",
+                        "gMSA_SPNs": [
+                            "HTTP/hq-dc01",
+                            "HTTP/hq-dc01.apex.corp"
+                        ],
+                        "gMSA_HostNames": [
+                            "hq-dc01"
+                        ]
+                    }
+                },
+                "acls": {
+                    "forcechangepassword_tyler_lisa": {
+                        "for": "tyler.jackson",
+                        "to": "lisa.chen",
+                        "right": "Ext-User-Force-Change-Password",
+                        "inheritance": "None"
+                    },
+                    "genericwrite_lisa_kevin": {
+                        "for": "lisa.chen",
+                        "to": "kevin.brooks",
+                        "right": "GenericWrite",
+                        "inheritance": "None"
+                    },
+                    "writedacl_kevin_brian": {
+                        "for": "kevin.brooks",
+                        "to": "brian.kowalski",
+                        "right": "WriteDacl",
+                        "inheritance": "None"
+                    },
+                    "selfmembership_brian_secops": {
+                        "for": "brian.kowalski",
+                        "to": "SecurityOps",
+                        "right": "Ext-Self-Self-Membership",
+                        "inheritance": "None"
+                    },
+                    "addmember_secops_itops": {
+                        "for": "SecurityOps",
+                        "to": "ITOps",
+                        "right": "Ext-Write-Self-Membership",
+                        "inheritance": "All"
+                    },
+                    "writeowner_itops_droneshop": {
+                        "for": "ITOps",
+                        "to": "DroneShopAdmins",
+                        "right": "WriteOwner",
+                        "inheritance": "None"
+                    },
+                    "genericall_droneshop_derek": {
+                        "for": "DroneShopAdmins",
+                        "to": "derek.hoffman",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "genericall_derek_dc": {
+                        "for": "derek.hoffman",
+                        "to": "hq-dc01$",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "genericall_crossdomain_dc": {
+                        "for": "CrossDomainAccess",
+                        "to": "hq-dc01$",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "genericall_nina_da": {
+                        "for": "nina.patel",
+                        "to": "Domain Admins",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "genericall_nina_da_holder": {
+                        "for": "nina.patel",
+                        "to": "CN=AdminSDHolder,CN=System,DC=apex,DC=corp",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "writedacl_laura_it": {
+                        "for": "laura.hansen",
+                        "to": "OU=IT,DC=apex,DC=corp",
+                        "right": "WriteDacl",
+                        "inheritance": "None"
+                    }
+                }
+            },
+            "apexasia.com": {
+                "dc": "dc03",
+                "domain_password": "Apac-DC01!Apex24",
+                "netbios_name": "APAC",
+                "organisation_units": {
+                    "Management": {
+                        "path": "DC=apexasia,DC=com"
+                    },
+                    "Engineering": {
+                        "path": "DC=apexasia,DC=com"
+                    },
+                    "Sales": {
+                        "path": "DC=apexasia,DC=com"
+                    },
+                    "Operations": {
+                        "path": "DC=apexasia,DC=com"
+                    },
+                    "ServiceAccounts": {
+                        "path": "DC=apexasia,DC=com"
+                    },
+                    "Contractors": {
+                        "path": "DC=apexasia,DC=com"
+                    }
+                },
+                "groups": {
+                    "universal": {},
+                    "global": {
+                        "APACManagement": {
+                            "path": "OU=Management,DC=apexasia,DC=com",
+                            "managed_by": "kenji.tanaka"
+                        },
+                        "APACEngineering": {
+                            "path": "OU=Engineering,DC=apexasia,DC=com",
+                            "managed_by": "wei.zhang"
+                        },
+                        "APACSales": {
+                            "path": "OU=Sales,DC=apexasia,DC=com",
+                            "managed_by": "priya.nair"
+                        },
+                        "APACOps": {
+                            "path": "OU=Operations,DC=apexasia,DC=com",
+                            "managed_by": "raj.gupta"
+                        },
+                        "APACDBAs": {
+                            "path": "OU=Engineering,DC=apexasia,DC=com",
+                            "managed_by": "wei.zhang"
+                        },
+                        "APACContractors": {
+                            "path": "OU=Contractors,DC=apexasia,DC=com",
+                            "managed_by": "kenji.tanaka"
+                        }
+                    },
+                    "domainlocal": {
+                        "HQBridge": {
+                            "path": "CN=Users,DC=apexasia,DC=com"
+                        }
+                    }
+                },
+                "users": {
+                    "kenji.tanaka": {
+                        "firstname": "Kenji",
+                        "surname": "Tanaka",
+                        "password": "K3nji_APAC!24",
+                        "city": "Tokyo",
+                        "description": "APAC President",
+                        "groups": [
+                            "APACManagement",
+                            "Domain Admins"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "li.wang": {
+                        "firstname": "Li",
+                        "surname": "Wang",
+                        "password": "L1_Fin@nce!24",
+                        "city": "Shanghai",
+                        "description": "APAC Finance Director",
+                        "groups": [
+                            "APACManagement"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "sunita.rao": {
+                        "firstname": "Sunita",
+                        "surname": "Rao",
+                        "password": "Sun1t@_HR!2024",
+                        "city": "Mumbai",
+                        "description": "APAC HR Director",
+                        "groups": [
+                            "APACManagement"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "yuki.sato": {
+                        "firstname": "Yuki",
+                        "surname": "Sato",
+                        "password": "Yuk1_Legal!24",
+                        "city": "Tokyo",
+                        "description": "APAC Legal Counsel",
+                        "groups": [
+                            "APACManagement"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "chen.wei": {
+                        "firstname": "Chen",
+                        "surname": "Wei",
+                        "password": "Ch3n_Strat!24",
+                        "city": "Beijing",
+                        "description": "APAC Strategy Director",
+                        "groups": [
+                            "APACManagement"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "aki.yamamoto": {
+                        "firstname": "Aki",
+                        "surname": "Yamamoto",
+                        "password": "Ak1_Mktg!2024",
+                        "city": "Tokyo",
+                        "description": "APAC Marketing Director",
+                        "groups": [
+                            "APACManagement"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "deepak.joshi": {
+                        "firstname": "Deepak",
+                        "surname": "Joshi",
+                        "password": "D33p@k_IT!2024",
+                        "city": "Bangalore",
+                        "description": "APAC IT Director",
+                        "groups": [
+                            "APACManagement"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "hana.kim": {
+                        "firstname": "Hana",
+                        "surname": "Kim",
+                        "password": "H@n@_Ops!2024",
+                        "city": "Seoul",
+                        "description": "APAC Operations Director",
+                        "groups": [
+                            "APACManagement"
+                        ],
+                        "path": "OU=Management,DC=apexasia,DC=com"
+                    },
+                    "wei.zhang": {
+                        "firstname": "Wei",
+                        "surname": "Zhang",
+                        "password": "W3i_Tech!2024",
+                        "city": "Shanghai",
+                        "description": "APAC Tech Lead",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "takeshi.mori": {
+                        "firstname": "Takeshi",
+                        "surname": "Mori",
+                        "password": "T@k3_DBA!2024",
+                        "city": "Tokyo",
+                        "description": "Senior Database Administrator (Password: T@k3_DBA!2024)",
+                        "groups": [
+                            "APACEngineering",
+                            "APACDBAs"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "anil.kumar": {
+                        "firstname": "Anil",
+                        "surname": "Kumar",
+                        "password": "An1l_Dev!2024",
+                        "city": "Hyderabad",
+                        "description": "Senior Developer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "jun.liu": {
+                        "firstname": "Jun",
+                        "surname": "Liu",
+                        "password": "Jun_L1u!2024",
+                        "city": "Beijing",
+                        "description": "Backend Developer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "sakura.ito": {
+                        "firstname": "Sakura",
+                        "surname": "Ito",
+                        "password": "S@kur@_Dev!24",
+                        "city": "Tokyo",
+                        "description": "Frontend Developer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "ravi.patel": {
+                        "firstname": "Ravi",
+                        "surname": "Patel",
+                        "password": "Password1",
+                        "city": "Mumbai",
+                        "description": "Full Stack Developer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "min.park": {
+                        "firstname": "Min",
+                        "surname": "Park",
+                        "password": "M1n_DevOps!24",
+                        "city": "Seoul",
+                        "description": "DevOps Engineer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "xin.zhao": {
+                        "firstname": "Xin",
+                        "surname": "Zhao",
+                        "password": "X1n_QA!2024",
+                        "city": "Shanghai",
+                        "description": "QA Lead",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "haruto.nakamura": {
+                        "firstname": "Haruto",
+                        "surname": "Nakamura",
+                        "password": "H@rut0_Dev!24",
+                        "city": "Osaka",
+                        "description": "Mobile Developer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "meera.singh": {
+                        "firstname": "Meera",
+                        "surname": "Singh",
+                        "password": "M33r@_Dev!2024",
+                        "city": "Pune",
+                        "description": "Data Engineer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "tao.chen": {
+                        "firstname": "Tao",
+                        "surname": "Chen",
+                        "password": "T@o_Infra!2024",
+                        "city": "Shenzhen",
+                        "description": "Infrastructure Engineer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "hyun.lee": {
+                        "firstname": "Hyun",
+                        "surname": "Lee",
+                        "password": "Hyun_Sec!2024",
+                        "city": "Seoul",
+                        "description": "Security Engineer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "amit.sharma": {
+                        "firstname": "Amit",
+                        "surname": "Sharma",
+                        "password": "Am1t_DBA!2024",
+                        "city": "Bangalore",
+                        "description": "Database Administrator",
+                        "groups": [
+                            "APACEngineering",
+                            "APACDBAs"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "naoki.suzuki": {
+                        "firstname": "Naoki",
+                        "surname": "Suzuki",
+                        "password": "N@0ki_Net!2024",
+                        "city": "Tokyo",
+                        "description": "Network Engineer",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "divya.menon": {
+                        "firstname": "Divya",
+                        "surname": "Menon",
+                        "password": "D1vy@_Cloud!24",
+                        "city": "Chennai",
+                        "description": "Cloud Architect",
+                        "groups": [
+                            "APACEngineering"
+                        ],
+                        "path": "OU=Engineering,DC=apexasia,DC=com"
+                    },
+                    "priya.nair": {
+                        "firstname": "Priya",
+                        "surname": "Nair",
+                        "password": "Pr1y@_Sales!24",
+                        "city": "Mumbai",
+                        "description": "APAC Sales Director",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "toshi.watanabe": {
+                        "firstname": "Toshi",
+                        "surname": "Watanabe",
+                        "password": "T0sh1_Sales!24",
+                        "city": "Tokyo",
+                        "description": "Enterprise Sales - Japan",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "soo.jin": {
+                        "firstname": "Soo",
+                        "surname": "Jin",
+                        "password": "S00_Sales!2024",
+                        "city": "Seoul",
+                        "description": "Enterprise Sales - Korea",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "ling.wu": {
+                        "firstname": "Ling",
+                        "surname": "Wu",
+                        "password": "L1ng_Sales!24",
+                        "city": "Shanghai",
+                        "description": "Enterprise Sales - Greater China",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "vikram.shah": {
+                        "firstname": "Vikram",
+                        "surname": "Shah",
+                        "password": "V1kr@m_BD!2024",
+                        "city": "Mumbai",
+                        "description": "Business Development - India",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "mei.chen": {
+                        "firstname": "Mei",
+                        "surname": "Chen",
+                        "password": "M31_BD!2024",
+                        "city": "Taipei",
+                        "description": "Business Development - SEA",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "hiroshi.endo": {
+                        "firstname": "Hiroshi",
+                        "surname": "Endo",
+                        "password": "H1r0sh1_SE!24",
+                        "city": "Tokyo",
+                        "description": "Pre-Sales Engineer",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "anita.das": {
+                        "firstname": "Anita",
+                        "surname": "Das",
+                        "password": "An1t@_Chan!24",
+                        "city": "Delhi",
+                        "description": "Channel Partner Manager",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "jin.park": {
+                        "firstname": "Jin",
+                        "surname": "Park",
+                        "password": "J1n_SDR!2024",
+                        "city": "Seoul",
+                        "description": "Sales Development Rep",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "rahul.verma": {
+                        "firstname": "Rahul",
+                        "surname": "Verma",
+                        "password": "R@hul_Inside!24",
+                        "city": "Pune",
+                        "description": "Inside Sales Rep",
+                        "groups": [
+                            "APACSales"
+                        ],
+                        "path": "OU=Sales,DC=apexasia,DC=com"
+                    },
+                    "raj.gupta": {
+                        "firstname": "Raj",
+                        "surname": "Gupta",
+                        "password": "R@j_Ops!2024",
+                        "city": "Mumbai",
+                        "description": "APAC Operations Manager",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "yuna.choi": {
+                        "firstname": "Yuna",
+                        "surname": "Choi",
+                        "password": "Yun@_Supply!24",
+                        "city": "Seoul",
+                        "description": "Supply Chain Manager",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "sanjay.reddy": {
+                        "firstname": "Sanjay",
+                        "surname": "Reddy",
+                        "password": "S@nj_Log!2024",
+                        "city": "Chennai",
+                        "description": "Logistics Coordinator",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "ayumi.honda": {
+                        "firstname": "Ayumi",
+                        "surname": "Honda",
+                        "password": "Ayum1_QC!2024",
+                        "city": "Tokyo",
+                        "description": "Quality Manager",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "bao.tran": {
+                        "firstname": "Bao",
+                        "surname": "Tran",
+                        "password": "B@o_Proc!2024",
+                        "city": "Ho Chi Minh City",
+                        "description": "Procurement Specialist",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "kiran.desai": {
+                        "firstname": "Kiran",
+                        "surname": "Desai",
+                        "password": "K1r@n_Fac!2024",
+                        "city": "Hyderabad",
+                        "description": "Facilities Manager",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "tomoko.hayashi": {
+                        "firstname": "Tomoko",
+                        "surname": "Hayashi",
+                        "password": "T0m_Cust!2024",
+                        "city": "Osaka",
+                        "description": "Customer Support Lead",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "nishant.mehta": {
+                        "firstname": "Nishant",
+                        "surname": "Mehta",
+                        "password": "N1sh@nt_Inv!24",
+                        "city": "Ahmedabad",
+                        "description": "Inventory Analyst",
+                        "groups": [
+                            "APACOps"
+                        ],
+                        "path": "OU=Operations,DC=apexasia,DC=com"
+                    },
+                    "sql_svc": {
+                        "firstname": "sql",
+                        "surname": "service",
+                        "password": "YouWillNotKerboroast1ngMeeeeee",
+                        "city": "-",
+                        "description": "SQL service",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=apexasia,DC=com",
+                        "spns": [
+                            "MSSQLSvc/apac-db01.apexasia.com:1433",
+                            "MSSQLSvc/apac-db01.apexasia.com"
+                        ]
+                    },
+                    "svc.integration": {
+                        "firstname": "svc",
+                        "surname": "integration",
+                        "password": "1nt3g_S3rv1ce!",
+                        "city": "-",
+                        "description": "Backend API integration",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=apexasia,DC=com",
+                        "spns": [
+                            "HTTP/api.apexasia.com",
+                            "HTTP/api.apexasia.com:443"
+                        ]
+                    },
+                    "svc.apm": {
+                        "firstname": "svc",
+                        "surname": "apm",
+                        "password": "APM_S3rv1ce!24",
+                        "city": "-",
+                        "description": "APM trace collection",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=apexasia,DC=com"
+                    },
+                    "svc.ldap": {
+                        "firstname": "svc",
+                        "surname": "ldap",
+                        "password": "LDAP_S3rv1ce!24",
+                        "city": "-",
+                        "description": "LDAP query service",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=apexasia,DC=com"
+                    },
+                    "svc.replication": {
+                        "firstname": "svc",
+                        "surname": "replication",
+                        "password": "R3pl_S3rv1ce!24",
+                        "city": "-",
+                        "description": "Database replication",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=apexasia,DC=com"
+                    },
+                    "ext.tsubasa": {
+                        "firstname": "Tsubasa",
+                        "surname": "Ono",
+                        "password": "NTTData2024!",
+                        "city": "Tokyo",
+                        "description": "NTT Data - System Integration",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.arjun": {
+                        "firstname": "Arjun",
+                        "surname": "Pillai",
+                        "password": "TCS_2024!",
+                        "city": "Mumbai",
+                        "description": "TCS - Application Development",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.minji": {
+                        "firstname": "Minji",
+                        "surname": "Cho",
+                        "password": "Samsung_SDS24!",
+                        "city": "Seoul",
+                        "description": "Samsung SDS - Cloud Platform",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.haifeng": {
+                        "firstname": "Haifeng",
+                        "surname": "Li",
+                        "password": "Huawei_2024!",
+                        "city": "Shenzhen",
+                        "description": "Huawei - Network Solutions",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.neeraj": {
+                        "firstname": "Neeraj",
+                        "surname": "Bansal",
+                        "password": "Infosys_AP24!",
+                        "city": "Bangalore",
+                        "description": "Infosys - Digital Transformation",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.yuto": {
+                        "firstname": "Yuto",
+                        "surname": "Kobayashi",
+                        "password": "Fujitsu2024!",
+                        "city": "Tokyo",
+                        "description": "Fujitsu - Infrastructure",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.sunwoo": {
+                        "firstname": "Sunwoo",
+                        "surname": "Kang",
+                        "password": "LGcns_2024!",
+                        "city": "Seoul",
+                        "description": "LG CNS - Platform Development",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.anjali": {
+                        "firstname": "Anjali",
+                        "surname": "Kapoor",
+                        "password": "HCL_2024!",
+                        "city": "Noida",
+                        "description": "HCL - Quality Assurance",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.daisuke": {
+                        "firstname": "Daisuke",
+                        "surname": "Ogawa",
+                        "password": "Hitachi_2024!",
+                        "city": "Tokyo",
+                        "description": "Hitachi - Data Analytics",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.pooja": {
+                        "firstname": "Pooja",
+                        "surname": "Iyer",
+                        "password": "Wipro_AP24!",
+                        "city": "Chennai",
+                        "description": "Wipro - App Modernization",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.jianwei": {
+                        "firstname": "Jianwei",
+                        "surname": "Xu",
+                        "password": "Alibaba_C24!",
+                        "city": "Hangzhou",
+                        "description": "Alibaba Cloud - Migration",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.suresh": {
+                        "firstname": "Suresh",
+                        "surname": "Nambiar",
+                        "password": "TechM_2024!",
+                        "city": "Kochi",
+                        "description": "Tech Mahindra - IT Support",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.miki": {
+                        "firstname": "Miki",
+                        "surname": "Tanaka",
+                        "password": "NEC_2024!",
+                        "city": "Tokyo",
+                        "description": "NEC - Systems Integration",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    },
+                    "ext.bhavna": {
+                        "firstname": "Bhavna",
+                        "surname": "Agarwal",
+                        "password": "Cognizant_AP!",
+                        "city": "Pune",
+                        "description": "Cognizant - Business Intelligence",
+                        "groups": [
+                            "APACContractors"
+                        ],
+                        "path": "OU=Contractors,DC=apexasia,DC=com"
+                    }
+                },
+                "trust": "apex.corp",
+                "ca_server": "apac-db01",
+                "laps_path": "OU=Laps,DC=apexasia,DC=com",
+                "laps_readers": [
+                    "takeshi.mori",
+                    "HQBridge"
+                ],
+                "multi_domain_groups_member": {
+                    "HQBridge": [
+                        "apex.corp\\Executives"
+                    ]
+                },
+                "gmsa": {
+                    "gmsa_account": {
+                        "gMSA_Name": "gmsaAPAC",
+                        "gMSA_FQDN": "gmsaAPAC.apexasia.com",
+                        "gMSA_SPNs": [
+                            "HTTP/apac-db01",
+                            "HTTP/apac-db01.apexasia.com"
+                        ],
+                        "gMSA_HostNames": [
+                            "apac-db01"
+                        ]
+                    }
+                },
+                "acls": {
+                    "genericall_deepak_wei": {
+                        "for": "deepak.joshi",
+                        "to": "wei.zhang",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "genericall_hqbridge_takeshi": {
+                        "for": "HQBridge",
+                        "to": "takeshi.mori",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "genericall_esc4_deepak": {
+                        "for": "deepak.joshi",
+                        "to": "CN=ESC4,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=apexasia,DC=com",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "writeproperty_wei_takeshi": {
+                        "for": "wei.zhang",
+                        "to": "takeshi.mori",
+                        "right": "WriteProperty",
+                        "inheritance": "All"
+                    },
+                    "genericwrite_hqbridge_apacdb01": {
+                        "for": "HQBridge",
+                        "to": "apac-db01$",
+                        "right": "GenericWrite",
+                        "inheritance": "None"
+                    },
+                    "genericall_ravi_deepak": {
+                        "for": "ravi.patel",
+                        "to": "deepak.joshi",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    },
+                    "genericall_gmsa_kenji": {
+                        "for": "gmsaAPAC$",
+                        "to": "kenji.tanaka",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    }
+                }
+            },
+            "eu.apex.corp": {
+                "dc": "dc02",
+                "domain_password": "Eu-DC01!Apex2024",
+                "netbios_name": "EU",
+                "organisation_units": {
+                    "Engineering": {
+                        "path": "DC=eu,DC=apex,DC=corp"
+                    },
+                    "Sales": {
+                        "path": "DC=eu,DC=apex,DC=corp"
+                    },
+                    "Operations": {
+                        "path": "DC=eu,DC=apex,DC=corp"
+                    },
+                    "RegionalIT": {
+                        "path": "DC=eu,DC=apex,DC=corp"
+                    },
+                    "ServiceAccounts": {
+                        "path": "DC=eu,DC=apex,DC=corp"
+                    },
+                    "Contractors": {
+                        "path": "DC=eu,DC=apex,DC=corp"
+                    }
+                },
+                "groups": {
+                    "universal": {},
+                    "global": {
+                        "EngineeringTeam": {
+                            "path": "OU=Engineering,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "stefan.bauer"
+                        },
+                        "DevOps": {
+                            "path": "OU=Engineering,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "stefan.bauer"
+                        },
+                        "QATeam": {
+                            "path": "OU=Engineering,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "stefan.bauer"
+                        },
+                        "SalesTeam": {
+                            "path": "OU=Sales,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "francois.dupont"
+                        },
+                        "ChannelPartners": {
+                            "path": "OU=Sales,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "francois.dupont"
+                        },
+                        "OpsTeam": {
+                            "path": "OU=Operations,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "klaus.weber"
+                        },
+                        "EUAdmins": {
+                            "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "pierre.martin"
+                        },
+                        "EUContractors": {
+                            "path": "OU=Contractors,DC=eu,DC=apex,DC=corp",
+                            "managed_by": "pierre.martin"
+                        }
+                    },
+                    "domainlocal": {
+                        "APACBridge": {
+                            "path": "CN=Users,DC=eu,DC=apex,DC=corp"
+                        }
+                    }
+                },
+                "users": {
+                    "stefan.bauer": {
+                        "firstname": "Stefan",
+                        "surname": "Bauer",
+                        "password": "St3f@n_VPEng!",
+                        "city": "Berlin",
+                        "description": "VP Engineering - EU",
+                        "groups": [
+                            "EngineeringTeam",
+                            "Domain Admins"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "elena.rossi": {
+                        "firstname": "Elena",
+                        "surname": "Rossi",
+                        "password": "El3n@_Lead!24",
+                        "city": "Milan",
+                        "description": "Lead Developer - Backend",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "jan.kowalski": {
+                        "firstname": "Jan",
+                        "surname": "Kowalski",
+                        "password": "J@n_Dev!2024",
+                        "city": "Warsaw",
+                        "description": "Senior Developer - Frontend",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "marie.lefevre": {
+                        "firstname": "Marie",
+                        "surname": "Lefevre",
+                        "password": "M@rie_Dev!24",
+                        "city": "Paris",
+                        "description": "Senior Developer - API",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "hans.mueller": {
+                        "firstname": "Hans",
+                        "surname": "Mueller",
+                        "password": "Password1",
+                        "city": "Munich",
+                        "description": "Developer - Microservices",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "sofia.andersson": {
+                        "firstname": "Sofia",
+                        "surname": "Andersson",
+                        "password": "S0f1a_Dev!24",
+                        "city": "Stockholm",
+                        "description": "Developer - Data Pipeline",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "luca.ferrari": {
+                        "firstname": "Luca",
+                        "surname": "Ferrari",
+                        "password": "Luc@_DevOps!24",
+                        "city": "Milan",
+                        "description": "DevOps Lead",
+                        "groups": [
+                            "EngineeringTeam",
+                            "DevOps"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "katarina.novak": {
+                        "firstname": "Katarina",
+                        "surname": "Novak",
+                        "password": "K@t_DevOps!24",
+                        "city": "Prague",
+                        "description": "DevOps Engineer",
+                        "groups": [
+                            "DevOps"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "thomas.schmidt": {
+                        "firstname": "Thomas",
+                        "surname": "Schmidt",
+                        "password": "Th0m@s_QA!2024",
+                        "city": "Berlin",
+                        "description": "QA Lead",
+                        "groups": [
+                            "EngineeringTeam",
+                            "QATeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "anna.berg": {
+                        "firstname": "Anna",
+                        "surname": "Berg",
+                        "password": "Ann@_QA!2024",
+                        "city": "Stockholm",
+                        "description": "QA Engineer",
+                        "groups": [
+                            "QATeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "miguel.santos": {
+                        "firstname": "Miguel",
+                        "surname": "Santos",
+                        "password": "M1guel_Dev!24",
+                        "city": "Lisbon",
+                        "description": "Developer - Mobile",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ingrid.larsson": {
+                        "firstname": "Ingrid",
+                        "surname": "Larsson",
+                        "password": "1ngr1d_Dev!24",
+                        "city": "Stockholm",
+                        "description": "Developer - Cloud Native",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "peter.hoffman": {
+                        "firstname": "Peter",
+                        "surname": "Hoffman",
+                        "password": "P3t3r_Arch!24",
+                        "city": "Berlin",
+                        "description": "Solutions Architect",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "carmen.garcia": {
+                        "firstname": "Carmen",
+                        "surname": "Garcia",
+                        "password": "C@rmen_Dev!24",
+                        "city": "Madrid",
+                        "description": "Developer - Integration",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "niklas.johansson": {
+                        "firstname": "Niklas",
+                        "surname": "Johansson",
+                        "password": "N1kl@s_SRE!24",
+                        "city": "Stockholm",
+                        "description": "Site Reliability Engineer",
+                        "groups": [
+                            "EngineeringTeam",
+                            "DevOps"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "isabella.conti": {
+                        "firstname": "Isabella",
+                        "surname": "Conti",
+                        "password": "1s@bella_Dev!24",
+                        "city": "Rome",
+                        "description": "Developer - Security",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "pawel.zielinski": {
+                        "firstname": "Pawel",
+                        "surname": "Zielinski",
+                        "password": "P@w3l_DevOps!",
+                        "city": "Warsaw",
+                        "description": "DevOps Engineer",
+                        "groups": [
+                            "DevOps"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "eva.klein": {
+                        "firstname": "Eva",
+                        "surname": "Klein",
+                        "password": "Ev@_QA!2024",
+                        "city": "Vienna",
+                        "description": "QA Automation Engineer",
+                        "groups": [
+                            "QATeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "marco.ricci": {
+                        "firstname": "Marco",
+                        "surname": "Ricci",
+                        "password": "M@rco_DBA!2024",
+                        "city": "Milan",
+                        "description": "Database Engineer",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "freya.nielsen": {
+                        "firstname": "Freya",
+                        "surname": "Nielsen",
+                        "password": "Fr3y@_UX!2024",
+                        "city": "Copenhagen",
+                        "description": "UX/UI Designer",
+                        "groups": [
+                            "EngineeringTeam"
+                        ],
+                        "path": "OU=Engineering,DC=eu,DC=apex,DC=corp"
+                    },
+                    "francois.dupont": {
+                        "firstname": "Francois",
+                        "surname": "Dupont",
+                        "password": "Fr@nc_Sales!24",
+                        "city": "Paris",
+                        "description": "EU Sales Director",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "andreas.richter": {
+                        "firstname": "Andreas",
+                        "surname": "Richter",
+                        "password": "Andr3@s_Ent!24",
+                        "city": "Frankfurt",
+                        "description": "Enterprise Sales - DACH",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "charlotte.blanc": {
+                        "firstname": "Charlotte",
+                        "surname": "Blanc",
+                        "password": "Ch@rl_Sales!24",
+                        "city": "Paris",
+                        "description": "Enterprise Sales - France",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "oliver.james": {
+                        "firstname": "Oliver",
+                        "surname": "James",
+                        "password": "0l1ver_Sales!24",
+                        "city": "London",
+                        "description": "Enterprise Sales - UK",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "julia.fernandez": {
+                        "firstname": "Julia",
+                        "surname": "Fernandez",
+                        "password": "Jul1@_Sales!24",
+                        "city": "Madrid",
+                        "description": "Account Manager - Iberia",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "erik.lindqvist": {
+                        "firstname": "Erik",
+                        "surname": "Lindqvist",
+                        "password": "3r1k_Sales!2024",
+                        "city": "Stockholm",
+                        "description": "Account Manager - Nordics",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "giulia.moretti": {
+                        "firstname": "Giulia",
+                        "surname": "Moretti",
+                        "password": "G1ul1a_Chan!24",
+                        "city": "Milan",
+                        "description": "Channel Partners - Southern EU",
+                        "groups": [
+                            "SalesTeam",
+                            "ChannelPartners"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "marek.dvorak": {
+                        "firstname": "Marek",
+                        "surname": "Dvorak",
+                        "password": "M@rek_Chan!24",
+                        "city": "Prague",
+                        "description": "Channel Partners - CEE",
+                        "groups": [
+                            "SalesTeam",
+                            "ChannelPartners"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "sophie.martin": {
+                        "firstname": "Sophie",
+                        "surname": "Martin",
+                        "password": "S0ph1e_SE!2024",
+                        "city": "Paris",
+                        "description": "Pre-Sales Engineer",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "leon.huber": {
+                        "firstname": "Leon",
+                        "surname": "Huber",
+                        "password": "L30n_SE!2024",
+                        "city": "Zurich",
+                        "description": "Pre-Sales Engineer",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "emma.wilson": {
+                        "firstname": "Emma",
+                        "surname": "Wilson",
+                        "password": "3mm@_SDR!2024",
+                        "city": "London",
+                        "description": "SDR Manager",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "tobias.kraft": {
+                        "firstname": "Tobias",
+                        "surname": "Kraft",
+                        "password": "T0b1@s_SDR!24",
+                        "city": "Berlin",
+                        "description": "Sales Development Rep",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "clara.pires": {
+                        "firstname": "Clara",
+                        "surname": "Pires",
+                        "password": "Cl@r@_SDR!2024",
+                        "city": "Lisbon",
+                        "description": "Sales Development Rep",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "adam.nowak": {
+                        "firstname": "Adam",
+                        "surname": "Nowak",
+                        "password": "Ad@m_Sales!24",
+                        "city": "Warsaw",
+                        "description": "Inside Sales Rep",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "nadia.volkov": {
+                        "firstname": "Nadia",
+                        "surname": "Volkov",
+                        "password": "N@d1a_Sales!24",
+                        "city": "Berlin",
+                        "description": "Sales Operations Analyst",
+                        "groups": [
+                            "SalesTeam"
+                        ],
+                        "path": "OU=Sales,DC=eu,DC=apex,DC=corp"
+                    },
+                    "klaus.weber": {
+                        "firstname": "Klaus",
+                        "surname": "Weber",
+                        "password": "Kl@us_Ops!2024",
+                        "city": "Berlin",
+                        "description": "EU Operations Director",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "helene.dubois": {
+                        "firstname": "Helene",
+                        "surname": "Dubois",
+                        "password": "H3l3ne_Fac!24",
+                        "city": "Paris",
+                        "description": "Facilities Manager - EU",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "rolf.eriksson": {
+                        "firstname": "Rolf",
+                        "surname": "Eriksson",
+                        "password": "R0lf_Log!2024",
+                        "city": "Stockholm",
+                        "description": "Logistics Manager",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "martina.hofer": {
+                        "firstname": "Martina",
+                        "surname": "Hofer",
+                        "password": "M@rt_Proc!24",
+                        "city": "Vienna",
+                        "description": "Procurement Specialist",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "fabio.colombo": {
+                        "firstname": "Fabio",
+                        "surname": "Colombo",
+                        "password": "F@bio_Ship!24",
+                        "city": "Milan",
+                        "description": "Shipping Coordinator",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "anja.fischer": {
+                        "firstname": "Anja",
+                        "surname": "Fischer",
+                        "password": "Anj@_QC!2024",
+                        "city": "Munich",
+                        "description": "Quality Control Specialist",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "simon.persson": {
+                        "firstname": "Simon",
+                        "surname": "Persson",
+                        "password": "S1m0n_Vendor!24",
+                        "city": "Stockholm",
+                        "description": "Vendor Relations Manager",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "valerie.rouge": {
+                        "firstname": "Valerie",
+                        "surname": "Rouge",
+                        "password": "V@l_Supply!24",
+                        "city": "Lyon",
+                        "description": "Supply Chain Analyst",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "dirk.brandt": {
+                        "firstname": "Dirk",
+                        "surname": "Brandt",
+                        "password": "D1rk_Wh!2024",
+                        "city": "Hamburg",
+                        "description": "Warehouse Manager",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "lucia.santos": {
+                        "firstname": "Lucia",
+                        "surname": "Santos",
+                        "password": "Luc1@_Cust!24",
+                        "city": "Lisbon",
+                        "description": "Customer Support Lead",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "henrik.dahl": {
+                        "firstname": "Henrik",
+                        "surname": "Dahl",
+                        "password": "H3nr1k_Inv!24",
+                        "city": "Oslo",
+                        "description": "Inventory Analyst",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ines.costa": {
+                        "firstname": "Ines",
+                        "surname": "Costa",
+                        "password": "1n3s_Ops!2024",
+                        "city": "Lisbon",
+                        "description": "Operations Analyst",
+                        "groups": [
+                            "OpsTeam"
+                        ],
+                        "path": "OU=Operations,DC=eu,DC=apex,DC=corp"
+                    },
+                    "pierre.martin": {
+                        "firstname": "Pierre",
+                        "surname": "Martin",
+                        "password": "P13rre_EUIT!24",
+                        "city": "Paris",
+                        "description": "EU IT Lead",
+                        "groups": [
+                            "EUAdmins",
+                            "Domain Admins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "greta.schneider": {
+                        "firstname": "Greta",
+                        "surname": "Schneider",
+                        "password": "Gr3t@_Admin!24",
+                        "city": "Berlin",
+                        "description": "EU System Administrator",
+                        "groups": [
+                            "EUAdmins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "carlos.ruiz": {
+                        "firstname": "Carlos",
+                        "surname": "Ruiz",
+                        "password": "carlos.ruiz",
+                        "city": "Madrid",
+                        "description": "EU System Administrator",
+                        "groups": [
+                            "EUAdmins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "alex.petrov": {
+                        "firstname": "Alex",
+                        "surname": "Petrov",
+                        "password": "Al3x_Net!2024",
+                        "city": "Sofia",
+                        "description": "EU Network Administrator",
+                        "groups": [
+                            "EUAdmins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "anna.muller": {
+                        "firstname": "Anna",
+                        "surname": "Muller",
+                        "password": "Ann@_Help!2024",
+                        "city": "Frankfurt",
+                        "description": "EU Helpdesk",
+                        "groups": [
+                            "EUAdmins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ivan.horvat": {
+                        "firstname": "Ivan",
+                        "surname": "Horvat",
+                        "password": "1v@n_Help!2024",
+                        "city": "Zagreb",
+                        "description": "EU Helpdesk",
+                        "groups": [
+                            "EUAdmins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "lukas.braun": {
+                        "firstname": "Lukas",
+                        "surname": "Braun",
+                        "password": "Luk@s_DB!2024",
+                        "city": "Berlin",
+                        "description": "EU Database Administrator",
+                        "groups": [
+                            "EUAdmins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "marta.kowalska": {
+                        "firstname": "Marta",
+                        "surname": "Kowalska",
+                        "password": "M@rt@_Sec!2024",
+                        "city": "Warsaw",
+                        "description": "EU Security Analyst",
+                        "groups": [
+                            "EUAdmins"
+                        ],
+                        "path": "OU=RegionalIT,DC=eu,DC=apex,DC=corp"
+                    },
+                    "svc.erp": {
+                        "firstname": "svc",
+                        "surname": "erp",
+                        "password": "ERP_S3rv1ce!24",
+                        "city": "-",
+                        "description": "ERP system service",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+                    },
+                    "svc.sharepoint": {
+                        "firstname": "svc",
+                        "surname": "sharepoint",
+                        "password": "SP_S3rv1ce!24",
+                        "city": "-",
+                        "description": "SharePoint service",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+                    },
+                    "sql_svc": {
+                        "firstname": "sql",
+                        "surname": "service",
+                        "password": "YouWillNotKerboroast1ngMeeeeee",
+                        "city": "-",
+                        "description": "SQL service",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp",
+                        "spns": [
+                            "MSSQLSvc/eu-app01.eu.apex.corp:1433",
+                            "MSSQLSvc/eu-app01.eu.apex.corp"
+                        ]
+                    },
+                    "svc.build": {
+                        "firstname": "svc",
+                        "surname": "build",
+                        "password": "Bu1ld_S3rv1ce!",
+                        "city": "-",
+                        "description": "CI/CD build service",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+                    },
+                    "svc.deploy": {
+                        "firstname": "svc",
+                        "surname": "deploy",
+                        "password": "D3ploy_S3rv1ce!",
+                        "city": "-",
+                        "description": "Deployment pipeline service",
+                        "groups": [],
+                        "path": "OU=ServiceAccounts,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.amueller": {
+                        "firstname": "Alexander",
+                        "surname": "Mueller",
+                        "password": "Capgemini2024!",
+                        "city": "Munich",
+                        "description": "Capgemini - SAP Migration",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.msilva": {
+                        "firstname": "Maria",
+                        "surname": "Silva",
+                        "password": "Deloitte_EU24!",
+                        "city": "Lisbon",
+                        "description": "Deloitte - Process Optimization",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.tberg": {
+                        "firstname": "Tomas",
+                        "surname": "Berg",
+                        "password": "Ericsson2024!",
+                        "city": "Stockholm",
+                        "description": "Ericsson - Network Infrastructure",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.jduval": {
+                        "firstname": "Jacques",
+                        "surname": "Duval",
+                        "password": "Atos_2024!",
+                        "city": "Paris",
+                        "description": "Atos - Cloud Services",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.pkrause": {
+                        "firstname": "Petra",
+                        "surname": "Krause",
+                        "password": "SAP_Consult24!",
+                        "city": "Walldorf",
+                        "description": "SAP - ERP Implementation",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.rsvensson": {
+                        "firstname": "Robert",
+                        "surname": "Svensson",
+                        "password": "Volvo_IT2024!",
+                        "city": "Gothenburg",
+                        "description": "Volvo IT - Fleet Integration",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.gpapadop": {
+                        "firstname": "George",
+                        "surname": "Papadopoulos",
+                        "password": "OTE_2024!",
+                        "city": "Athens",
+                        "description": "OTE - Telecom Integration",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.nbianchi": {
+                        "firstname": "Nicola",
+                        "surname": "Bianchi",
+                        "password": "Reply_2024!",
+                        "city": "Turin",
+                        "description": "Reply - Custom Development",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.fmolnar": {
+                        "firstname": "Ferenc",
+                        "surname": "Molnar",
+                        "password": "EPAM_2024!",
+                        "city": "Budapest",
+                        "description": "EPAM - Software Development",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    },
+                    "ext.okaplan": {
+                        "firstname": "Ozlem",
+                        "surname": "Kaplan",
+                        "password": "Turkcell2024!",
+                        "city": "Istanbul",
+                        "description": "Turkcell - Data Analysis",
+                        "groups": [
+                            "EUContractors"
+                        ],
+                        "path": "OU=Contractors,DC=eu,DC=apex,DC=corp"
+                    }
+                },
+                "trust": "",
+                "laps_path": "OU=Laps,DC=eu,DC=apex,DC=corp",
+                "multi_domain_groups_member": {},
+                "acls": {
+                    "anonymous_rpc": {
+                        "for": "NT AUTHORITY\\ANONYMOUS LOGON",
+                        "to": "DC=eu,DC=apex,DC=corp",
+                        "right": "ReadProperty",
+                        "inheritance": "All"
+                    },
+                    "anonymous_rpc2": {
+                        "for": "NT AUTHORITY\\ANONYMOUS LOGON",
+                        "to": "DC=eu,DC=apex,DC=corp",
+                        "right": "GenericExecute",
+                        "inheritance": "All"
+                    }
+                }
+            }
+        }
+    }
+}

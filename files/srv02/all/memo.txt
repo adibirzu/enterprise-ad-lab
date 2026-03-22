@@ -1,0 +1,15 @@
+Subject: Server Migration Update
+
+Hi Team,
+
+Quick update on the EU-APP01 migration. The database credentials have been updated
+and the new connection strings are in the deployment manifest.
+
+Elena has the MSSQL access configured. Please coordinate with her for any
+schema changes before Friday's release window.
+
+Reminder: Q4 compliance audit is next month - please ensure all service accounts
+have been rotated per policy.
+
+Best,
+Stefan

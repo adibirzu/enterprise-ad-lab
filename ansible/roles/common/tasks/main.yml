@@ -1,0 +1,59 @@
+- name: "Force a DNS on the adapter {{nat_adapter}}"
+  ansible.windows.win_dns_client:
+    adapter_names: "{{nat_adapter}}"
+    dns_servers: 
+      - "{{hostvars[dns_domain].ansible_host}}"
+      - "{{dns_server}}"
+  when: force_dns_server == "yes"
+
+- name: Configure system and IE proxy settings
+  win_shell: |
+    # Set system proxy
+    $proxyServer = "{{ad_http_proxy}}"
+    $httpsProxy = "{{ad_https_proxy}}"
+    
+    # Configure WinHTTP proxy
+    netsh winhttp set proxy proxy-server="http=$proxyServer;https=$httpsProxy" bypass-list="<local>"
+    
+    # Configure Internet Explorer proxy
+    $regKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
+    Set-ItemProperty -Path $regKey -Name ProxyServer -Value "http=$proxyServer;https=$httpsProxy"
+    Set-ItemProperty -Path $regKey -Name ProxyEnable -Value 1
+  when: http_proxy == "yes"
+
+- name: Install and configure PowerShell modules
+  win_shell: |
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    
+    # Install NuGet and PowerShellGet
+    Install-PackageProvider -Name NuGet -Force
+    Install-Module PowerShellGet -Force -AllowClobber
+    
+    # Install required DSC modules
+    Install-Module ComputerManagementDsc -Force
+    Install-Module xNetworking -Force
+
+- name: Windows | Enable Remote Desktop
+  win_dsc:
+    resource_name: RemoteDesktopAdmin
+    IsSingleInstance : 'yes'
+    Ensure: present
+    UserAuthentication: Secure
+
+- name: Firewall | Allow RDP through Firewall
+  win_dsc:
+    resource_name: xFirewall
+    Name: "Administrator access for RDP (TCP-In)"
+    Ensure: present
+    Enabled: True
+    Profile: "Domain"
+    Direction: "Inbound"
+    Localport: "3389"
+    Protocol: "TCP"
+    Description: "Opens the listener port for RDP"
+
+- name: Add network static route
+  win_shell: |
+    # Add static route using route add command
+    route -p add {{route_network}} mask 255.255.255.0 {{route_gateway}} metric 1
+  when: add_route == "yes"

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apex Global Solutions | European Operations</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/env.js"></script>
+    <script defer src="/app.js"></script>
+</head>
+<body>
+    <div class="shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Apex Global Solutions</p>
+                <h1>European Operations Portal</h1>
+                <p class="lede">
+                    Corporate access point for regional operations, observability links, and
+                    identity-federated application access across the OCI demo estate.
+                </p>
+            </div>
+            <div class="hero-card">
+                <div class="status-line">
+                    <span class="status-dot" id="identity-dot"></span>
+                    <span id="identity-summary">Checking identity federation status...</span>
+                </div>
+                <p class="hero-meta" id="apex-url">Portal endpoint: pending</p>
+                <a class="button primary" href="/upload/">Open Secure Document Exchange</a>
+            </div>
+        </header>
+
+        <main class="grid">
+            <section class="panel span-2">
+                <div class="panel-head">
+                    <h2>Connected Applications</h2>
+                    <p>Primary demo flows linked from the Apex landing zone.</p>
+                </div>
+                <div class="app-grid" id="app-grid"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Identity Federation</h2>
+                    <p>ADFS and OCI Identity Domains posture for the demo.</p>
+                </div>
+                <dl class="detail-list">
+                    <div>
+                        <dt>Federation State</dt>
+                        <dd id="identity-state">Pending</dd>
+                    </div>
+                    <div>
+                        <dt>ADFS Metadata</dt>
+                        <dd><a id="adfs-url" href="#" target="_blank" rel="noreferrer">Not configured</a></dd>
+                    </div>
+                    <div>
+                        <dt>Expected Role Mapping</dt>
+                        <dd>Executives, IT Admins, SecurityOps, Finance, Sales, Engineering</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Observability Wiring</h2>
+                    <p>Signals available from the portal runtime.</p>
+                </div>
+                <dl class="detail-list">
+                    <div>
+                        <dt>APM RUM</dt>
+                        <dd id="apm-endpoint">Not configured</dd>
+                    </div>
+                    <div>
+                        <dt>Log Pipeline</dt>
+                        <dd id="log-pipeline">Pending</dd>
+                    </div>
+                    <div>
+                        <dt>Runtime</dt>
+                        <dd id="runtime-platform">OKE</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="panel span-2">
+                <div class="panel-head">
+                    <h2>Regional Operating Model</h2>
+                    <p>What the demo should show when C29 and C30 are fully wired.</p>
+                </div>
+                <div class="feature-grid">
+                    <article>
+                        <h3>Enterprise Presence</h3>
+                        <p>Corporate portal on OKE with public LB, WAF attachment, and OCI APM RUM telemetry.</p>
+                    </article>
+                    <article>
+                        <h3>Identity-Driven Access</h3>
+                        <p>ADFS-backed federation into OCI Identity Domains, with AD group mapping into business roles.</p>
+                    </article>
+                    <article>
+                        <h3>Operational Links</h3>
+                        <p>Direct navigation into CRM, Shop, Ops Portal, and Control Plane for demo continuity.</p>
+                    </article>
+                    <article>
+                        <h3>Splunk Visibility</h3>
+                        <p>App and infrastructure signals flow through OCI Logging and Streaming toward Splunk pipelines.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
